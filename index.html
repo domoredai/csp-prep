@@ -366,6 +366,10 @@ try {
   <div class="section-title">⏱ 全真模拟 / Full Mock Exams</div>
   <div id="mock-list"></div>
 
+  <!-- Blueprint additions -->
+  <div class="section-title" id="topics">📌 考纲增补 / Blueprint Additions</div>
+  <div id="topics-list" class="week-grid"></div>
+
   <!-- Monthly Exams -->
   <div class="section-title">📝 Monthly Mock Exams</div>
   <div id="exam-list">
@@ -451,6 +455,7 @@ try {
 
 <script src="quiz-engine.js?v=14"></script>
 <script src="vocab-engine.js?v=14"></script>
+<script src="topics-summary.js?v=14"></script>
 <script>
 /* ============================================
    DASHBOARD ENGINE
@@ -517,6 +522,9 @@ const MOCKS = [
   { id: 'b', file: 'mock-b.html', name: '全真模拟 B', topic: '200 题 · 5.5 小时 · 与 A 不重复' }
 ];
 
+// 考纲增补专题 → 所属领域（新增专题时在这里登记）
+const TOPIC_DOMAINS = { fleet: '1', robotics: '1' };
+
 /* Compute and render all stats */
 function renderDashboard() {
   const progress = CSPQuiz.getProgress();
@@ -551,6 +559,7 @@ function renderDashboard() {
       }
     }
     if (!domainId && /^practice-d[1-7]$/.test(id)) domainId = id.slice(-1);
+    if (!domainId && /^topic-/.test(id)) domainId = TOPIC_DOMAINS[id.slice(6)] || null;
     if (!domainId) {
       for (const e of EXAMS) {
         if (id === 'exam-month-' + String(e.num).padStart(2, '0')) {
@@ -657,7 +666,31 @@ function renderDashboard() {
   document.getElementById('wrong-count-badge').textContent = wrongs.length + ' items';
 
   renderTodayPanel(progress);
+  loadTopics();
   renderBackupList();
+}
+
+/* ---------- Blueprint additions ---------- */
+function loadTopics() {
+  const el = document.getElementById('topics-list');
+  if (!el) return;
+  const list = window.CSP_TOPICS || [];
+  if (!list.length) {
+    el.innerHTML = '<p style="color:var(--text-secondary);font-size:0.82rem;grid-column:1/-1;">暂无考纲增补专题。</p>';
+    return;
+  }
+  const progress = CSPQuiz.getProgress();
+  el.innerHTML = list.map(function(t) {
+    const p = progress['topic-' + t.id];
+    const answered = p && p.answers ? p.answers.filter(function(a) { return a !== null && a !== undefined; }).length : 0;
+    let cls = '', badge = '<span class="week-badge">' + t.count + ' 题</span>';
+    if (p && p.completed) { cls = ' completed'; badge = '<span class="week-badge">✓ 完成</span>'; }
+    else if (answered) { cls = ' in-progress'; badge = '<span class="week-badge">' + answered + '/' + t.count + '</span>'; }
+    return '<a href="' + t.file + '" class="week-card' + cls + '">' +
+      '<div class="week-label">' + t.title + '</div>' +
+      '<div class="week-topic">D' + t.domain + ' · Task ' + t.task + ' · ' + t.version + '</div>' +
+      badge + '</a>';
+  }).join('');
 }
 
 /* ---------- Today panel ---------- */

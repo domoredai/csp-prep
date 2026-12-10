@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>考纲增补 — CSP Exam Prep</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="stylesheet" href="quiz-styles.css?v=14">
+<script>
+try {
+  var _s = JSON.parse(localStorage.getItem('csp_settings') || '{}');
+  var _t = _s.theme || 'auto';
+  if (_t === 'auto') _t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', _t);
+  document.documentElement.style.colorScheme = _t;
+} catch (e) {}
+</script>
+<style>
+  .topics-intro { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; margin-bottom: 20px; font-size: .86rem; color: var(--text-secondary); }
+  .topics-intro b { color: var(--heading); }
+  .topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .topic-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; text-decoration: none; color: inherit; border-top: 3px solid var(--accent); transition: transform .15s; }
+  .topic-card:hover { transform: translateY(-2px); }
+  .tc-head { display: flex; justify-content: space-between; align-items: center; font-size: .7rem; color: var(--text-secondary); }
+  .tc-ver { background: var(--accent-light); color: var(--accent); border-radius: 10px; padding: 2px 8px; font-weight: 700; }
+  .tc-title { font-size: 1.02rem; font-weight: 700; color: var(--heading); margin-top: 2px; }
+  .tc-en { font-size: .8rem; color: var(--text-secondary); }
+  .tc-sum { font-size: .8rem; color: var(--text-secondary); line-height: 1.5; margin: 4px 0 6px; }
+  .tc-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: auto; }
+  .tc-bar i { display: block; height: 100%; background: var(--accent); }
+  .tc-foot { display: flex; justify-content: space-between; font-size: .74rem; color: var(--text-secondary); }
+  .tc-go { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">← 仪表盘 / Dashboard</a> &nbsp;|&nbsp; 考纲增补 / Blueprint Additions</div>
+  <div class="page-header">
+    <h1>📌 考纲增补 / Blueprint Additions</h1>
+    <div class="subtitle">CSP11 相对旧考纲新增、24 周主课程未系统覆盖的任务陈述 · 独立进度</div>
+  </div>
+
+  <div class="topics-intro">
+    <b>怎么用：</b>先读每个专题的知识点，再做后面的专项题；答错的题会进入错题本，按间隔重复复习。
+    后续考纲若有新增任务，会继续在这里加“专题卡片”，不影响原有 24 周进度。
+  </div>
+
+  <div class="topics-grid">
+  <a class="topic-card" href="topic-fleet.html" data-quiz="topic-fleet" data-count="15">
+    <div class="tc-head"><span class="tc-ver">CSP11</span><span class="tc-task">D1 · Task 5</span></div>
+    <div class="tc-title">车队与驾驶安全</div>
+    <div class="tc-en">Fleet &amp; Driving Safety</div>
+    <div class="tc-sum">CSP11 在 D1 任务 5 新增车队安全表述，考驾驶人状态、车辆硬件、GPS 与 telematics 监控、排班审批的层级关系，以及每百万英里事故率等指标。</div>
+    <div class="tc-bar"><i style="width:0%"></i></div>
+    <div class="tc-foot"><span class="tc-count">0 / 15</span><span class="tc-go">开始 →</span></div>
+  </a>
+  <a class="topic-card" href="topic-robotics.html" data-quiz="topic-robotics" data-count="15">
+    <div class="tc-head"><span class="tc-ver">CSP11</span><span class="tc-task">D1 · Task 7</span></div>
+    <div class="tc-title">机器人与自动化</div>
+    <div class="tc-en">Robotics &amp; Automation</div>
+    <div class="tc-sum">CSP11 在 D1 任务 7 点名 robotics，考 ISO 10218 与 ISO/TS 15066 的防护与协作操作、ISO 13849 PL 与 14119 联锁、维修 LOTO，以及 ISO 13855 安全距离计算。</div>
+    <div class="tc-bar"><i style="width:0%"></i></div>
+    <div class="tc-foot"><span class="tc-count">0 / 15</span><span class="tc-go">开始 →</span></div>
+  </a>
+  </div>
+</div>
+
+<script src="quiz-engine.js?v=14"></script>
+<script>
+(function(){
+  var progress = CSPQuiz.getProgress();
+  document.querySelectorAll('.topic-card').forEach(function(card){
+    var id = card.dataset.quiz;
+    var total = Number(card.dataset.count) || 0;
+    var p = progress[id];
+    var answered = p && p.answers ? p.answers.filter(function(a){ return a !== null && a !== undefined; }).length : 0;
+    var pct = total ? Math.round(answered / total * 100) : 0;
+    card.querySelector('.tc-bar i').style.width = pct + '%';
+    card.querySelector('.tc-count').textContent = answered + ' / ' + total + (p && p.completed ? ' · 完成' : '');
+  });
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
+</script>
+</body>
+</html>

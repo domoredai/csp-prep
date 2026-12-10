@@ -1572,6 +1572,7 @@
     ['学习仪表盘 / Dashboard', '总览、进度、今日计划', 'index.html'],
     ['错题本与今日复习 / Wrong Answers', '错题掌握、间隔复习', 'review-wrong.html'],
     ['强化训练 / Boost Practice', '分领域情境强化题', 'practice.html'],
+    ['考纲增补 / Blueprint Additions', 'CSP11 新增任务：车队安全、机器人', 'topics.html'],
     ['全真模拟 A / Full Mock A', '200 题 · 5.5 小时', 'mock-a.html'],
     ['全真模拟 B / Full Mock B', '200 题 · 5.5 小时', 'mock-b.html'],
     ['术语表 / Glossary', '中英术语查询', 'glossary.html'],
