@@ -4,7 +4,7 @@
    Network-first: fresh content always wins, cache is offline fallback.
    =============================================*/
 
-const CACHE_NAME = 'csp-exam-prep-v10';
+const CACHE_NAME = 'csp-exam-prep-v11';
 const ASSETS = [
   './',
   'index.html',
@@ -27,6 +27,7 @@ const ASSETS = [
   'practice.html','practice-d1.html','practice-d2.html','practice-d3.html',
   'practice-d4.html','practice-d5.html','practice-d6.html','practice-d7.html',
   'topics.html','topic-fleet.html','topic-robotics.html','topics-summary.json','topics-summary.js',
+  'samples.html',
   'mock-a.html','mock-b.html','mock-data.js','mock-engine.js','mock-styles.css',
   // Icons & manifest
   'icon-192.png','icon-512.png','manifest.json'

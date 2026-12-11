@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>免费样题导航 — CSP Exam Prep</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="quiz-styles.css?v=14">
+<script>
+try {
+  var _s = JSON.parse(localStorage.getItem('csp_settings') || '{}');
+  var _t = _s.theme || 'auto';
+  if (_t === 'auto') _t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', _t);
+  document.documentElement.style.colorScheme = _t;
+} catch (e) {}
+</script>
+<style>
+  .samples-intro { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; margin-bottom: 20px; font-size: .86rem; color: var(--text-secondary); border-left: 4px solid var(--accent); }
+  .samples-intro b { color: var(--heading); }
+  .samples-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .sample-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; border-top: 3px solid var(--accent); }
+  .sample-card.official { border-top-color: var(--correct); }
+  .sc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .7rem; color: var(--text-secondary); }
+  .sc-badge { border-radius: 10px; padding: 2px 8px; font-weight: 700; background: var(--accent-light); color: var(--accent); }
+  .sc-badge.official { background: var(--correct-bg); color: var(--correct); }
+  .sc-badge.free { background: var(--warning-bg); color: var(--warning); }
+  .sc-title { font-size: 1.02rem; font-weight: 700; color: var(--heading); }
+  .sc-en { font-size: .78rem; color: var(--text-secondary); }
+  .sc-desc { font-size: .82rem; color: var(--text-secondary); line-height: 1.55; margin: 4px 0 8px; }
+  .sc-meta { font-size: .74rem; color: var(--text-secondary); display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sc-meta span { background: var(--surface-2); border-radius: 10px; padding: 2px 8px; }
+  .sc-link { margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; text-decoration: none; color: var(--accent); font-size: .84rem; font-weight: 700; }
+  .sc-link:hover { text-decoration: underline; }
+  .rules { background: var(--warning-bg); border-left: 3px solid var(--warning); border-radius: var(--radius-sm); padding: 14px 18px; margin: 22px 0 8px; font-size: .82rem; color: var(--text-secondary); line-height: 1.7; }
+  .rules b { color: var(--heading); }
+  .rules ul { margin: 6px 0 0 18px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">← 仪表盘 / Dashboard</a> &nbsp;|&nbsp; <a href="practice.html">强化训练 / Boost</a> &nbsp;|&nbsp; 免费样题导航</div>
+
+  <div class="page-header">
+    <h1>🔗 免费样题导航 / Free Sample Questions</h1>
+    <div class="subtitle">只放外链，不复制题目 · 版权归原站 · 用于校准出题风格，不替代站内 1400+ 道题</div>
+  </div>
+
+  <div class="samples-intro">
+    <b>怎么用：</b>这些页面都是外部网站，题目和解析在原站作答。建议每个来源只做 10–20 题，感受官方/第三方的提问方式（BEST / FIRST / NEXT、四个选项都像对的），然后回到站内做对应领域强化。
+    站内已有 1408 道题 + 2 套全真模拟，免费样题只是“看风格”，不是刷题主力。
+  </div>
+
+  <div class="samples-grid">
+    <div class="sample-card">
+      <div class="sc-head"><span class="sc-badge free">FREE</span><span>第三方 · 非官方</span></div>
+      <div class="sc-title">OpenExamPrep · CSP 练习</div>
+      <div class="sc-en">Free BCSP CSP Practice Questions</div>
+      <div class="sc-desc">约 199 道免费练习题，带解析，无需注册。独立第三方站点，与 BCSP 无隶属关系；答案以原站为准。</div>
+      <div class="sc-meta"><span>199 题</span><span>网页</span><span>解析</span></div>
+      <a class="sc-link" href="https://open-exam-prep.com/practice/bcsp-csp" target="_blank" rel="noopener noreferrer">去原站做 <span>↗</span></a>
+    </div>
+
+    <div class="sample-card">
+      <div class="sc-head"><span class="sc-badge free">FREE</span><span>第三方 · 非官方</span></div>
+      <div class="sc-title">Preppool · CSP 练习测试</div>
+      <div class="sc-en">Certified Safety Professional (CSP) Practice Test</div>
+      <div class="sc-desc">免费练习测试，按 CSP11 七个领域组织；适合快速看一遍题型与英文措辞。独立第三方，非官方题库。</div>
+      <div class="sc-meta"><span>免费练习</span><span>网页</span></div>
+      <a class="sc-link" href="https://www.preppool.com/test-prep/certified-safety-professional-csp-practice-test/" target="_blank" rel="noopener noreferrer">去原站做 <span>↗</span></a>
+    </div>
+
+    <div class="sample-card official">
+      <div class="sc-head"><span class="sc-badge official">OFFICIAL</span><span>BCSP</span></div>
+      <div class="sc-title">BCSP Self-Assessment</div>
+      <div class="sc-en">BCSP Self-Assessments</div>
+      <div class="sc-desc">BCSP 官方自评，由命题专家按考试命题方法编写，不是真题。如果你已购买考试 bundle，通常含一次免费自评——先去 My Profile 查看，不要重复购买。</div>
+      <div class="sc-meta"><span>官方</span><span>需登录</span><span>可能已含在 bundle</span></div>
+      <a class="sc-link" href="https://www.bcsp.org/bcsp-self-assessments" target="_blank" rel="noopener noreferrer">去 BCSP 查看 <span>↗</span></a>
+    </div>
+
+    <div class="sample-card official">
+      <div class="sc-head"><span class="sc-badge official">OFFICIAL</span><span>BCSP · 免费</span></div>
+      <div class="sc-title">CSP11 考试蓝图</div>
+      <div class="sc-en">CSP11 Examination Blueprint</div>
+      <div class="sc-desc">官方免费蓝图，列出 7 个领域、47 条任务陈述。不是题目，但决定你时间怎么分配；可配合站内“考纲增补”专题使用。</div>
+      <div class="sc-meta"><span>官方</span><span>免费</span><span>考纲</span></div>
+      <a class="sc-link" href="https://www.bcsp.org/certified-safety-professional-csp" target="_blank" rel="noopener noreferrer">去 BCSP 查看 <span>↗</span></a>
+    </div>
+
+    <div class="sample-card">
+      <div class="sc-head"><span class="sc-badge">FREE QUIZ</span><span>第三方 · 非官方</span></div>
+      <div class="sc-title">DataChem · 免费样题</div>
+      <div class="sc-en">DataChem Free Quizzes</div>
+      <div class="sc-desc">DataChem 的免费样题入口，可体验其题型与解析风格；完整题库是付费的，不需要买，免费部分够看风格。</div>
+      <div class="sc-meta"><span>免费样题</span><span>EHS 分类</span></div>
+      <a class="sc-link" href="https://www.datachemsoftware.com/free-quizzes" target="_blank" rel="noopener noreferrer">去原站做 <span>↗</span></a>
+    </div>
+
+    <div class="sample-card">
+      <div class="sc-head"><span class="sc-badge">FREE</span><span>第三方 · 非官方</span></div>
+      <div class="sc-title">SAFEPATH · 免费速查表</div>
+      <div class="sc-en">CSP Study Sheet</div>
+      <div class="sc-desc">免费的 CSP 公式与七领域速查表，不是题目；适合考前快速回忆公式和领域结构。独立第三方。</div>
+      <div class="sc-meta"><span>公式</span><span>速查</span></div>
+      <a class="sc-link" href="https://www.safepath-csp.com/api/csp-study-sheet" target="_blank" rel="noopener noreferrer">去原站查看 <span>↗</span></a>
+    </div>
+  </div>
+
+  <div class="rules">
+    <b>使用原则 / Ground rules</b>
+    <ul>
+      <li>本站<strong>不复制、不转载</strong>上述页面的题目和解析，只提供链接；版权归各原站所有。</li>
+      <li>外部样题仅供<strong>个人学习与风格参考</strong>，答案正确性以原站为准，本站不做担保。</li>
+      <li>如果你发现某个链接失效，或希望增加一个<strong>免费</strong>来源，告诉我即可；付费题库不列入本页。</li>
+      <li>你的学习进度、错题本只记录<strong>站内题目</strong>；外部样题做错的题，建议手动记在笔记本，或回到站内对应领域强化。</li>
+    </ul>
+  </div>
+
+  <div style="margin:20px 0 40px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-primary" href="practice.html">← 返回强化训练</a>
+    <a class="btn btn-outline" href="index.html">返回仪表盘</a>
+  </div>
+</div>
+
+<script src="quiz-engine.js?v=14"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
+</script>
+</body>
+</html>
