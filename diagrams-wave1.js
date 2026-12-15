@@ -8,6 +8,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '真空辅助吊具', titleEn: 'Vacuum Lift Assist', level: '工程控制 · 替代人工搬运',
     descZh: '用真空吸盘吸住板件/箱体，由吊臂或助力臂提起和移动，代替人工抬举和搬运，降低腰部与肩部负荷。属于用设备替代人工搬运的工程控制。',
     descEn: 'Vacuum cups grip a panel or box so a hoist or manipulator can lift and move it instead of manual lifting.',
+    labels: [
+      { n: 1, zh: "吊臂 / 吊架", en: "Overhead beam", note: "支撑并提起吸盘的吊具" },
+      { n: 2, zh: "真空吸盘", en: "Vacuum cup", note: "吸住板件/箱体，替代人手抬举" },
+      { n: 3, zh: "被搬运的板件 / 箱体", en: "Panel / box", note: "负载由吊具承担，不由工人腰椎承担" },
+      { n: 4, zh: "操作者", en: "Worker", note: "只需引导方向，不需要自己抬举" },
+      { n: 5, zh: "提升方向", en: "Lift direction", note: "吸盘吸住后向上提起" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="真空辅助吊具示意图">
   <path d="M30 34 H390" stroke="var(--dg-line)" stroke-width="6"/>
   <path d="M150 34 V70" stroke="var(--dg-line)" stroke-width="3"/>
@@ -23,6 +30,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M330 128 V178 M330 150 L300 164 M330 150 L360 164 M330 178 L312 208 M330 178 L348 208" stroke="var(--dg-line)" stroke-width="4" stroke-linecap="round"/>
   <path d="M350 150 L368 138" stroke="var(--dg-line)" stroke-width="4" stroke-linecap="round"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Vacuum lift assist</text>
+  <g class="dg-callout">
+    <circle cx="390" cy="20" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="390" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="210" cy="106" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="210" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="108" cy="154" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="108" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="392" cy="112" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="392" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="58" cy="104" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="58" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -30,6 +49,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '沟槽支护', titleEn: 'Trench Shoring', level: '工程控制 · 防护',
     descZh: '在沟槽两壁安装支撑（木板/钢板 + 螺杆或液压撑），顶住两侧土壁，防止坍塌。属于沟槽的主动防护系统（支护）。',
     descEn: 'Shoring consists of wall plates held apart by screws or hydraulic jacks to support the trench walls and prevent cave-in.',
+    labels: [
+      { n: 1, zh: "沟槽土壁", en: "Trench wall / soil", note: "有坍塌风险的土体" },
+      { n: 2, zh: "挡土侧板", en: "Wall plate", note: "贴紧土壁，承受土压力" },
+      { n: 3, zh: "横向撑杆", en: "Strut", note: "顶住左右侧板，防止沟壁向内塌" },
+      { n: 4, zh: "螺旋 / 液压千斤顶", en: "Screw or hydraulic jack", note: "把撑杆顶紧的调节装置" },
+      { n: 5, zh: "沟槽内作业人员", en: "Worker inside", note: "在支护完成后再进入沟槽" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="沟槽支护示意图">
   <rect x="20" y="40" width="380" height="160" fill="var(--dg-fill)" opacity=".45"/>
   <rect x="110" y="40" width="36" height="150" fill="var(--dg-bg)" stroke="var(--dg-muted)" stroke-width="2"/>
@@ -44,6 +70,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M54 70 V58 M54 70 L64 76" stroke="var(--dg-line)" stroke-width="2"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Trench shoring</text>
   <text x="110" y="214" font-size="10" fill="var(--dg-muted)">wall plates + jacks hold soil back · worker inside</text>
+  <g class="dg-callout">
+    <circle cx="54" cy="102" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="54" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="78" cy="108" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="78" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="260" cy="64" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="260" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="160" cy="112" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="160" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="32" cy="56" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="32" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -51,6 +89,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '焊接烟尘抽排器', titleEn: 'Welding Fume Extractor', level: '工程控制 · 局部排风',
     descZh: '在焊接电弧附近放置可移动的抽排罩/抽排臂，把产生的金属烟尘在源头捕集并经过滤后排出，防止焊工吸入。',
     descEn: 'A movable extraction hood or arm placed close to the welding arc captures fume at the source and pulls it through a filter.',
+    labels: [
+      { n: 1, zh: "焊接电弧 / 烟尘源", en: "Arc / fume source", note: "焊接时产生的金属烟尘" },
+      { n: 2, zh: "抽排罩", en: "Extraction hood", note: "尽量靠近电弧，在源头捕集烟尘" },
+      { n: 3, zh: "抽排臂 / 软管", en: "Extraction arm / hose", note: "把含尘空气送往过滤装置" },
+      { n: 4, zh: "过滤箱 / 风机", en: "Filter box / fan", note: "过滤烟尘并把干净空气排出" },
+      { n: 5, zh: "焊接工作台", en: "Welding table", note: "工件放在这里焊接" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="焊接烟尘抽排器示意图">
   <rect x="24" y="166" width="372" height="14" fill="var(--dg-fill)" stroke="var(--dg-line)"/>
   <path d="M150 166 H250 V120 H150 Z" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="2"/>
@@ -64,6 +109,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M246 122 Q262 108 292 92 M242 130 Q256 118 288 102" fill="none" stroke="var(--dg-accent)" stroke-width="2" stroke-dasharray="4 4"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Welding fume extractor</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">extraction hood close to the arc captures fume at the source</text>
+  <g class="dg-callout">
+    <circle cx="286" cy="136" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="286" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="332" cy="46" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="332" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="250" cy="74" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="250" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="360" cy="150" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="360" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="172" cy="146" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="172" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -135,6 +192,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '伞形罩（顶罩）', titleEn: 'Canopy Hood', level: '工程控制 · 局部排风',
     descZh: '悬在污染源上方的伞形顶罩，靠热气流上升把污染物捕入罩内并排走。适合焊接、熔融、烹饪等热源上方；罩口离源头越远，所需风量越大。',
     descEn: 'A canopy hood above the source captures rising hot air and contaminants. The farther the hood is from the source, the more airflow is needed.',
+    labels: [
+      { n: 1, zh: "伞形罩", en: "Canopy hood", note: "悬在污染源上方，捕集上升的热气流" },
+      { n: 2, zh: "排风管", en: "Exhaust duct", note: "把罩内污染的空气抽走" },
+      { n: 3, zh: "热源 / 污染源", en: "Hot source", note: "焊接、熔融、烹饪等产生热气和污染物的设备" },
+      { n: 4, zh: "上升的热气流 / 污染物", en: "Rising hot air / contaminants", note: "被伞形罩吸入并排走" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="伞形罩示意图">
   <path d="M118 58 L302 58 L256 92 L164 92 Z" fill="var(--dg-accent)" fill-opacity=".25" stroke="var(--dg-accent)" stroke-width="3"/>
   <rect x="196" y="20" width="28" height="40" fill="var(--dg-muted)" stroke="var(--dg-line)" stroke-width="2"/>
@@ -145,6 +208,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Canopy hood</text>
   <text x="20" y="212" font-size="10" fill="var(--dg-muted)">hot air rises into the hood — keep the hood close to the source</text>
   <text x="308" y="188" font-size="10" fill="var(--dg-muted)">hot source</text>
+  <g class="dg-callout">
+    <circle cx="140" cy="72" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="140" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="236" cy="38" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="236" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="320" cy="184" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="320" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="288" cy="120" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="288" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -152,6 +225,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '除尘器', titleEn: 'Dust Collector', level: '工程控制 · 通风除尘',
     descZh: '含尘气流经管道进入除尘器（旋风分离或布袋/滤筒），粉尘被分离落入灰斗，净化后的空气由风机排出。',
     descEn: 'Dust-laden air is pulled through ductwork into a collector (cyclone or fabric filter). Dust drops into the hopper and cleaned air is exhausted.',
+    labels: [
+      { n: 1, zh: "含尘空气入口", en: "Dirty-air inlet", note: "含粉尘的空气从管道进入除尘器" },
+      { n: 2, zh: "除尘器本体", en: "Collector body", note: "滤袋/滤筒或旋风分离区，把粉尘从空气里分离" },
+      { n: 3, zh: "灰斗（收集粉尘）", en: "Hopper", note: "分离下来的粉尘落到这里集中清理" },
+      { n: 4, zh: "风机", en: "Fan", note: "产生负压，把空气抽过除尘器" },
+      { n: 5, zh: "净化后的空气排出", en: "Clean-air outlet", note: "除尘后的空气从出口排出" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="除尘器示意图">
   <path d="M30 66 H120 V96" fill="none" stroke="var(--dg-line)" stroke-width="12"/>
   <path d="M90 70 H116" stroke="var(--dg-accent)" stroke-width="2" stroke-dasharray="4 4"/>
@@ -164,6 +244,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M340 84 V132 M316 108 H364 M323 91 L357 125 M357 91 L323 125" stroke="var(--dg-line)" stroke-width="2"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Dust collector</text>
   <text x="196" y="204" text-anchor="middle" font-size="10" fill="var(--dg-muted)">hopper</text>
+  <g class="dg-callout">
+    <circle cx="52" cy="46" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="52" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="164" cy="50" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="164" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="252" cy="190" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="252" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="376" cy="86" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="376" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="272" cy="32" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="272" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -171,6 +263,14 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '正压 / 负压系统', titleEn: 'Pressurization / Depressurization System', level: '工程控制 · 通风',
     descZh: '正压：向房间送入过滤后的空气，室内压力高于相邻区域，污染物不易侵入（如洁净室、控制室）。负压：排出更多空气使室内压力更低，污染物不外泄（如化学品间、隔离病房）。',
     descEn: 'Positive pressure supplies filtered air so contaminants are kept out. Negative pressure exhausts more air so contaminants are kept inside.',
+    labels: [
+      { n: 1, zh: "正压房间", en: "Positive-pressure room", note: "室内压力高于相邻区域，污染物不易进入" },
+      { n: 2, zh: "送风入口（经过滤）", en: "Supply air (filtered)", note: "向房间送入经过滤的干净空气" },
+      { n: 3, zh: "负压房间", en: "Negative-pressure room", note: "室内压力低于相邻区域，污染物不易外泄" },
+      { n: 4, zh: "排风机", en: "Exhaust fan", note: "排走更多空气，使房间形成负压" },
+      { n: 5, zh: "正压：空气向外流", en: "Positive: air flows OUT", note: "把污染物挡在房间外面" },
+      { n: 6, zh: "负压：空气向内流", en: "Negative: air flows IN", note: "把污染物留在房间里面" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="正压负压系统示意图">
   <rect x="26" y="56" width="168" height="120" rx="4" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
   <text x="110" y="100" text-anchor="middle" font-size="26" font-weight="700" fill="var(--dg-ok)">+</text>
@@ -188,6 +288,20 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Pressurization / depressurization</text>
   <text x="20" y="198" font-size="10" fill="var(--dg-muted)">positive: supply filtered air → air flows OUT (keeps contaminants out)</text>
   <text x="20" y="214" font-size="10" fill="var(--dg-muted)">negative: extra exhaust → air flows IN (keeps hazards in)</text>
+  <g class="dg-callout">
+    <circle cx="50" cy="82" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="50" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="78" cy="38" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="78" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="250" cy="82" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="250" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="388" cy="16" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="388" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="16" cy="76" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="16" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+    <circle cx="402" cy="150" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="402" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">6</text>
+  </g>
 </svg>`
   },
 
@@ -195,6 +309,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '隔音罩（隔声罩）', titleEn: 'Sound Enclosure', level: '工程控制 · 噪声控制',
     descZh: '用隔声材料把噪声设备整体罩住，切断噪声向外的传播路径；罩内可加吸声材料，并需考虑散热和检修口。',
     descEn: 'A heavy acoustic enclosure surrounds the noisy machine, blocking sound from reaching workers outside.',
+    labels: [
+      { n: 1, zh: "隔声罩外壳（厚壁）", en: "Acoustic enclosure", note: "用重质隔声材料包住噪声设备" },
+      { n: 2, zh: "噪声设备", en: "Noisy machine", note: "旋转部件、压缩机等噪声源" },
+      { n: 3, zh: "罩内声波 / 噪声", en: "Noise inside", note: "被罩体挡住，主要在罩内传播" },
+      { n: 4, zh: "罩外明显更安静", en: "Quieter outside", note: "传到工人耳朵的噪声大幅降低" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="隔音罩示意图">
   <rect x="130" y="46" width="180" height="144" rx="8" fill="var(--dg-accent)" fill-opacity=".12" stroke="var(--dg-accent)" stroke-width="10"/>
   <rect x="150" y="70" width="140" height="120" fill="var(--dg-bg)" stroke="var(--dg-line)" stroke-width="2"/>
@@ -205,6 +325,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M40 110 H90 M40 130 H90 M40 150 H90" stroke="var(--dg-muted)" stroke-width="1.5" opacity=".45"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Sound enclosure</text>
   <text x="330" y="124" font-size="11" fill="var(--dg-muted)">quieter</text>
+  <g class="dg-callout">
+    <circle cx="150" cy="32" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="150" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="260" cy="100" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="260" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="188" cy="150" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="188" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="58" cy="160" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="58" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -212,6 +342,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '排气管消音器', titleEn: 'Exhaust Muffler', level: '工程控制 · 噪声控制',
     descZh: '装在发动机/压缩机排气管上的消音器（消声器），内部有膨胀腔、隔板或吸声材料，使气流通过时噪声被削弱，降低排气口辐射的噪声。',
     descEn: 'A muffler in the exhaust pipe uses chambers, baffles and/or absorbing material to reduce the noise radiated from the exhaust.',
+    labels: [
+      { n: 1, zh: "发动机（噪声源）", en: "Engine (noise source)", note: "燃烧和排气产生噪声" },
+      { n: 2, zh: "排气管", en: "Exhaust pipe", note: "把高温废气引到室外" },
+      { n: 3, zh: "消音器（膨胀腔 + 隔板）", en: "Muffler", note: "装在排气管上，让声能被反射/吸收而衰减" },
+      { n: 4, zh: "内部隔板 / 吸声结构", en: "Baffles / absorbing material", note: "使气流通过时噪声被削弱" },
+      { n: 5, zh: "降低后的排气噪声", en: "Quieter exhaust", note: "出风口辐射的噪声明显减小" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="排气管消音器示意图">
   <rect x="28" y="116" width="104" height="70" rx="8" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="2"/>
   <text x="80" y="156" text-anchor="middle" font-size="11" fill="var(--dg-text)">engine</text>
@@ -223,6 +360,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M350 96 Q360 86 370 96 M356 80 Q370 66 384 80" fill="none" stroke="var(--dg-muted)" stroke-width="2" opacity=".6"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Exhaust muffler</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">baffles and chambers in the exhaust line dissipate acoustic energy</text>
+  <g class="dg-callout">
+    <circle cx="58" cy="102" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="58" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="150" cy="112" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="150" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="250" cy="82" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="250" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="296" cy="148" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="296" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="366" cy="112" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="366" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -230,6 +379,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '隔振支架 / 减振垫', titleEn: 'Vibration Isolation Mounts', level: '工程控制 · 噪声控制',
     descZh: '在设备与地板/基础之间安装弹簧、橡胶或弹性垫，阻隔振动通过结构传播，可同时降低结构噪声。设备仍需固定和检查，防止位移。',
     descEn: 'Springs or elastomer pads between the machine and the floor isolate vibration before it travels into the building structure.',
+    labels: [
+      { n: 1, zh: "设备 / 机器", en: "Machine", note: "运转时会产生振动的设备" },
+      { n: 2, zh: "隔振支架（弹簧 / 弹性垫）", en: "Isolation mount", note: "装在设备与楼板之间，隔断振动传递" },
+      { n: 3, zh: "楼板 / 基础", en: "Floor / foundation", note: "振动原本会通过结构传到这里" },
+      { n: 4, zh: "机器振动（红色波）", en: "Vibration input", note: "设备运转产生的振动能量" },
+      { n: 5, zh: "传入结构的振动减少", en: "Reduced transmission", note: "隔振后传到楼板和房间的振动变小" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="隔振支架示意图">
   <rect x="120" y="58" width="180" height="76" rx="6" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
   <circle cx="176" cy="96" r="18" fill="var(--dg-bg)" stroke="var(--dg-line)" stroke-width="2"/>
@@ -244,6 +400,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M320 130 H360 M320 146 H352 M320 162 H344" stroke="var(--dg-muted)" stroke-width="1.5" opacity=".5"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Vibration isolation mounts</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">springs / elastomer pads stop vibration from entering the floor</text>
+  <g class="dg-callout">
+    <circle cx="152" cy="80" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="152" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="250" cy="144" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="250" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="325" cy="160" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="325" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="54" cy="102" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="54" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="342" cy="120" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="342" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -251,6 +419,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '吸音板（吸声板）', titleEn: 'Sound-Absorbing Panels', level: '工程控制 · 噪声控制',
     descZh: '墙面/天花板安装多孔或楔形吸声板，把声能转化为少量热能并吸收反射声，降低房间混响和整体噪声级（与隔声不同）。',
     descEn: 'Porous or wedge-shaped panels absorb sound energy and reduce reflected noise inside a room (absorption, not blocking).',
+    labels: [
+      { n: 1, zh: "吸声板（楔形 / 多孔）", en: "Sound-absorbing panels", note: "装在墙面或顶棚，吸收声能" },
+      { n: 2, zh: "入射声波", en: "Incoming sound", note: "从噪声源射向吸声板的声波" },
+      { n: 3, zh: "声能被吸收，反射减弱", en: "Absorbed, less reflection", note: "声能转为少量热能，房间混响降低" },
+      { n: 4, zh: "噪声源（风机 / 设备）", en: "Noise source", note: "房间内产生噪声的设备" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="吸音板示意图">
   <rect x="30" y="36" width="46" height="158" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="2"/>
   <g fill="var(--dg-accent)" fill-opacity=".3" stroke="var(--dg-accent)" stroke-width="2">
@@ -263,6 +437,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M146 92 L112 74 M146 108 L112 98 M146 124 L112 122 M146 140 L112 146" stroke="var(--dg-accent)" stroke-width="2" opacity=".6"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Sound-absorbing panels</text>
   <text x="20" y="210" font-size="11" fill="var(--dg-muted)">sound hits porous/wedge panels → energy absorbed, less reverberation</text>
+  <g class="dg-callout">
+    <circle cx="58" cy="50" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="58" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="180" cy="90" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="180" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="146" cy="160" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="146" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="302" cy="86" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="302" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -270,6 +454,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '更安静的设备（低噪声选型）', titleEn: 'Quieter Equipment', level: '工程控制 · 源头降噪',
     descZh: '在采购/设计阶段就选用低噪声设备，从声源上降低噪声（如低噪声泵、风机、压缩机）。这是源头控制，优先于传播路径控制和听力保护。',
     descEn: 'Selecting low-noise equipment at the source (low-noise pumps, fans, compressors) is source control and comes before path controls and hearing protection.',
+    labels: [
+      { n: 1, zh: "高噪声设备", en: "Noisy equipment", note: "声波强、传播远，是原来的主要噪声源" },
+      { n: 2, zh: "低噪声设备（源头选型）", en: "Quieter equipment", note: "在采购/设计阶段就选低噪声设备" },
+      { n: 3, zh: "声波（噪声）", en: "Sound waves", note: "旧设备向四周辐射大量声波" },
+      { n: 4, zh: "声波明显减少", en: "Far fewer waves", note: "新设备从声源上降低噪声" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="低噪声设备对比示意图">
   <rect x="26" y="70" width="150" height="100" rx="8" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="2"/>
   <rect x="56" y="98" width="90" height="44" rx="6" fill="var(--dg-muted)" stroke="var(--dg-line)" stroke-width="2"/>
@@ -283,6 +473,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="288" y="60" font-size="12" font-weight="700" fill="var(--dg-ok)">LOW NOISE</text>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Quieter equipment</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">choose low-noise machines at the source — best before adding path controls</text>
+  <g class="dg-callout">
+    <circle cx="50" cy="84" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="50" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="280" cy="84" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="280" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="220" cy="92" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="220" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="398" cy="150" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="398" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -290,6 +490,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '护栏系统', titleEn: 'Guardrail System', level: '工程控制 · 被动式',
     descZh: '高处边缘的被动防护：顶栏、中栏、踢脚板和立柱组成，防止人员坠落。OSHA 常见规格（1926.502）：顶栏高 42±3 英寸，能承受 200 磅力，踢脚板≥3.5 英寸。',
     descEn: 'Passive edge protection with top rail, midrail, toeboard and posts. Typical OSHA (1926.502): top rail 42±3 in, 200 lb strength, toeboard ≥3.5 in.',
+    labels: [
+      { n: 1, zh: "顶栏（top rail，42 in）", en: "Top rail", note: "顶部横杆，高度约 42 英寸" },
+      { n: 2, zh: "中栏（midrail）", en: "Midrail", note: "位于中间高度的横杆" },
+      { n: 3, zh: "踢脚板（≥3.5 in）", en: "Toeboard", note: "挡住脚/工具，防止从边缘滑落" },
+      { n: 4, zh: "立柱", en: "Posts", note: "支撑栏杆，间距不超过 8 英尺" },
+      { n: 5, zh: "临边 / 楼板", en: "Edge / floor", note: "人员需要远离的无防护边缘" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="护栏系统示意图">
   <path d="M30 186 H390" stroke="var(--dg-line)" stroke-width="8"/>
   <rect x="40" y="52" width="340" height="8" rx="3" fill="var(--dg-accent)"/>
@@ -301,6 +508,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M58 196 H354" stroke="var(--dg-line)" stroke-width="3" stroke-dasharray="6 6"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Guardrail system</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">top rail 42 in · midrail · toeboard 3.5 in · posts ≤ 8 ft</text>
+  <g class="dg-callout">
+    <circle cx="100" cy="34" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="100" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="100" cy="100" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="100" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="100" cy="146" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="100" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="40" cy="90" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="40" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="200" cy="208" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="200" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -308,6 +527,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '远程控制面板', titleEn: 'Remote Control Panel', level: '工程控制 · 距离隔离',
     descZh: '把操作按钮/控制台移到远离危险区的位置，操作员通过控制台或遥控装置操作设备，用距离把人和危害分开。',
     descEn: 'The operator runs the machine from a control panel located away from the hazard — separation by distance.',
+    labels: [
+      { n: 1, zh: "远程控制台", en: "Remote control panel", note: "把操作位置移到危险区之外" },
+      { n: 2, zh: "启动 / 停止按钮", en: "Start / stop buttons", note: "在这里远程操作设备" },
+      { n: 3, zh: "控制信号（虚线）", en: "Control signal", note: "控制台与设备之间的信号连接" },
+      { n: 4, zh: "危险设备 / 危险区", en: "Hazard zone", note: "用距离把操作员与危险源分开" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="远程控制面板示意图">
   <rect x="284" y="66" width="112" height="110" rx="6" fill="var(--dg-warn)" fill-opacity=".18" stroke="var(--dg-warn)" stroke-width="3"/>
   <circle cx="340" cy="104" r="24" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
@@ -322,6 +547,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="216" y="140" text-anchor="middle" font-size="10" fill="var(--dg-muted)">remote signal</text>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Remote control panel</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">operator stays outside the zone; controls from a distance</text>
+  <g class="dg-callout">
+    <circle cx="90" cy="108" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="90" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="160" cy="156" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="160" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="220" cy="128" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="220" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="352" cy="88" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="352" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -329,6 +564,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '防爆墙', titleEn: 'Blast Wall', level: '工程控制 · 屏障隔离',
     descZh: '用厚重、抗爆的结构墙把危险源（爆炸、压力波、碎片）与人员/设备隔开，把爆炸能量导向安全方向。常与泄爆面、隔离距离配合使用。',
     descEn: 'A heavy blast-resistant wall placed between a potential explosion source and people or equipment, deflecting blast energy away.',
+    labels: [
+      { n: 1, zh: "防爆墙", en: "Blast wall", note: "厚重、抗爆的结构墙" },
+      { n: 2, zh: "爆炸源", en: "Explosion source", note: "可能发生爆炸的设备/区域" },
+      { n: 3, zh: "被保护的人员 / 设备", en: "Protected people / equipment", note: "在墙后面，避开爆炸波和碎片" },
+      { n: 4, zh: "冲击波 / 碎片被阻挡", en: "Blast / fragments deflected", note: "墙把爆炸能量导向安全方向" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="防爆墙示意图">
   <rect x="188" y="30" width="30" height="184" fill="var(--dg-muted)" fill-opacity=".6" stroke="var(--dg-line)" stroke-width="3"/>
   <path d="M166 44 H140 M166 72 H130 M166 100 H146 M166 128 H134" stroke="var(--dg-warn)" stroke-width="3" opacity=".8"/>
@@ -339,6 +580,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="318" y="138" text-anchor="middle" font-size="10" fill="var(--dg-text)">protected</text>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Blast wall</text>
   <text x="20" y="208" font-size="10" fill="var(--dg-muted)">heavy barrier deflects the blast and fragments — plus distance and venting</text>
+  <g class="dg-callout">
+    <circle cx="232" cy="70" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="232" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="104" cy="140" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="104" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="318" cy="128" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="318" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="158" cy="82" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="158" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -346,6 +597,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '安全玻璃（夹层玻璃）', titleEn: 'Safety Glass (Laminated Glass)', level: '工程控制 · 屏障',
     descZh: '夹层玻璃由两层玻璃夹一层 PVB 等中间膜组成：受冲击时玻璃碎片粘在膜上，不易飞溅，常用于窗户、观察窗、防爆/防护隔断。',
     descEn: 'Laminated safety glass has a plastic interlayer that holds fragments in place when struck, reducing flying glass hazards.',
+    labels: [
+      { n: 1, zh: "玻璃片（两层）", en: "Glass plies", note: "夹层玻璃的两层玻璃" },
+      { n: 2, zh: "中间膜（绿色带）", en: "Plastic interlayer", note: "PVB 等中间膜把碎片粘住" },
+      { n: 3, zh: "受冲击时碎片被粘住", en: "Fragments held in place", note: "玻璃破裂后不会四处飞溅" },
+      { n: 4, zh: "冲击方向", en: "Impact direction", note: "飞来物或人体撞向玻璃" },
+      { n: 5, zh: "窗框", en: "Frame", note: "固定玻璃的框架" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="安全玻璃示意图">
   <rect x="96" y="42" width="230" height="136" rx="3" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="4"/>
   <rect x="112" y="58" width="198" height="104" fill="var(--dg-accent)" fill-opacity=".16" stroke="var(--dg-accent)" stroke-width="2"/>
@@ -354,6 +612,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M40 108 H112 M104 102 L112 108 L104 114" fill="none" stroke="var(--dg-warn)" stroke-width="3"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Safety glass (laminated)</text>
   <text x="20" y="212" font-size="10" fill="var(--dg-muted)">two glass plies + plastic interlayer — fragments stay in place</text>
+  <g class="dg-callout">
+    <circle cx="150" cy="80" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="150" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="150" cy="122" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="150" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="250" cy="80" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="250" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="62" cy="88" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="62" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="314" cy="44" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="314" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -361,6 +631,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '联锁检修门（通道门）', titleEn: 'Interlocked Access Gate', level: '工程控制 · 主动式',
     descZh: '在围栏/防护区的出入口装联锁门：门被打开时联锁开关切断设备控制回路或阻止启动；门关闭复位后才能运行。防止人员进入危险区。',
     descEn: 'An access gate in a guarded perimeter has an interlock: opening the gate stops or prevents machine motion until it is closed again.',
+    labels: [
+      { n: 1, zh: "联锁检修门（打开状态）", en: "Interlocked access gate", note: "门打开后人员可进入危险区" },
+      { n: 2, zh: "门铰链", en: "Hinge", note: "门绕这里转动" },
+      { n: 3, zh: "联锁开关", en: "Interlock switch", note: "门开 → 开关断开控制回路" },
+      { n: 4, zh: "控制回路（虚线）", en: "Control circuit", note: "联锁开关串联在机器控制回路中" },
+      { n: 5, zh: "危险设备", en: "Hazard equipment", note: "门未关闭时不能运行" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="联锁检修门示意图">
   <path d="M36 76 H120 M36 150 H120 M36 76 V186 M280 76 V186 M280 76 H384 M280 150 H384" stroke="var(--dg-muted)" stroke-width="4" fill="none"/>
   <path d="M120 92 L252 70 L252 166 L120 170 Z" fill="var(--dg-accent)" fill-opacity=".22" stroke="var(--dg-accent)" stroke-width="3"/>
@@ -376,6 +653,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Interlocked access gate</text>
   <text x="20" y="44" font-size="11" fill="var(--dg-muted)">gate opens → interlock switch opens the control circuit → machine stops</text>
   <text x="382" y="160" text-anchor="middle" font-size="10" fill="var(--dg-muted)">hazard</text>
+  <g class="dg-callout">
+    <circle cx="190" cy="90" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="190" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="110" cy="148" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="110" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="254" cy="94" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="254" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="316" cy="108" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="316" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="394" cy="80" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="394" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -383,6 +672,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '机器人周围的光幕', titleEn: 'Light Curtain around Robot', level: '工程控制 · 主动式',
     descZh: '在机器人工作站入口设置光幕：人员踏入/伸手进入警戒区遮断光束，机器人立即停止或进入安全状态。安装位置需按停止时间与接近速度计算安全距离（ISO 13855）。',
     descEn: 'A light curtain at the robot cell entrance stops the robot when a person reaches into the safeguarded space; the separation distance must match stopping time (ISO 13855).',
+    labels: [
+      { n: 1, zh: "光幕发射器", en: "Emitter", note: "发射多束红外光的一列" },
+      { n: 2, zh: "光幕接收器", en: "Receiver", note: "接收光束的另一列" },
+      { n: 3, zh: "红外光束", en: "Infrared beams", note: "人员进入时遮断任意一束光" },
+      { n: 4, zh: "手 / 人员遮断光束", en: "Hand breaks beam", note: "光束被遮断 → 机器人停止" },
+      { n: 5, zh: "机器人（危险运动）", en: "Robot", note: "在警戒区内高速运动的机械臂" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="机器人周围光幕示意图">
   <rect x="250" y="120" width="140" height="64" rx="6" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
   <path d="M300 120 L330 74 L370 100 L340 118" fill="none" stroke="var(--dg-line)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
@@ -401,6 +697,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="130" y="112" font-size="10" fill="var(--dg-warn)">beam broken</text>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Light curtain around robot</text>
   <text x="20" y="208" font-size="10" fill="var(--dg-muted)">broken beam → robot stops · separation distance per ISO 13855</text>
+  <g class="dg-callout">
+    <circle cx="66" cy="44" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="66" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="286" cy="40" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="286" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="160" cy="64" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="160" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="144" cy="154" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="144" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="360" cy="150" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="360" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -408,6 +716,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '安全泄压阀（SRV）', titleEn: 'Safety Relief Valve (SRV)', level: '工程控制 · 超压保护',
     descZh: '弹簧加载的自动泄压装置：容器压力超过设定值时阀瓣开启泄压，压力回落后自动关闭（可重新关闭），保护压力容器/管道免于超压破裂。',
     descEn: 'A spring-loaded valve that opens automatically at a set pressure and recloses when pressure falls — protecting vessels and piping from overpressure.',
+    labels: [
+      { n: 1, zh: "压力容器", en: "Pressure vessel", note: "可能因超压破裂的容器" },
+      { n: 2, zh: "安全泄压阀（弹簧加载）", en: "Spring-loaded SRV", note: "压力超过设定值时自动开启" },
+      { n: 3, zh: "容器内压力升高", en: "Pressure rising", note: "压力把阀瓣顶开" },
+      { n: 4, zh: "排放至安全地点", en: "Vent to safe location", note: "泄放的可燃/有毒介质要引到安全处" },
+      { n: 5, zh: "压力回落后自动回座", en: "Recloses after relieving", note: "这是 SRV 与爆破片的关键区别" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="安全泄压阀示意图">
   <rect x="40" y="86" width="156" height="112" rx="16" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
   <text x="118" y="152" text-anchor="middle" font-size="12" fill="var(--dg-text)">pressure vessel</text>
@@ -421,6 +736,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M118 108 V132 M108 122 L118 108 L128 122" fill="none" stroke="var(--dg-warn)" stroke-width="3"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Safety relief valve (SRV)</text>
   <text x="20" y="212" font-size="10" fill="var(--dg-muted)">spring-loaded, automatic; opens at set pressure and recloses after relieving</text>
+  <g class="dg-callout">
+    <circle cx="68" cy="120" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="68" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="82" cy="54" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="82" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="156" cy="132" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="156" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="276" cy="44" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="276" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="155" cy="176" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="155" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -428,6 +755,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '爆破片（防爆膜）', titleEn: 'Rupture Disc', level: '工程控制 · 超压保护',
     descZh: '装在泄压口上的薄膜状装置，压力达到设定爆破压力时膜片破裂泄压。响应快，但是一次性的，破裂后必须更换（不能重新关闭）。',
     descEn: 'A thin membrane that bursts at its marked burst pressure. Fast, but non-reclosing — it must be replaced after activation.',
+    labels: [
+      { n: 1, zh: "压力容器", en: "Pressure vessel", note: "被保护的压力设备" },
+      { n: 2, zh: "爆破片（设定压力破裂）", en: "Rupture disc", note: "薄膜在设定爆破压力下破裂" },
+      { n: 3, zh: "泄压方向（爆破后）", en: "Vent direction after burst", note: "介质从破口向上泄放" },
+      { n: 4, zh: "容器内压力", en: "Pressure inside", note: "压力达到爆破片额定值时破裂" },
+      { n: 5, zh: "不重闭，需更换", en: "Non-reclosing", note: "破裂后不能自动关闭，必须换新" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="爆破片示意图">
   <rect x="36" y="92" width="150" height="96" rx="14" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
   <text x="111" y="148" text-anchor="middle" font-size="12" fill="var(--dg-text)">vessel</text>
@@ -441,6 +775,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M100 118 V140 M92 130 L100 118 L108 130" fill="none" stroke="var(--dg-warn)" stroke-width="2"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Rupture disc</text>
   <text x="20" y="212" font-size="10" fill="var(--dg-muted)">non-reclosing disc bursts at set pressure — replace after use</text>
+  <g class="dg-callout">
+    <circle cx="70" cy="126" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="70" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="76" cy="48" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="76" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="198" cy="38" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="198" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="154" cy="132" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="154" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="188" cy="62" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="188" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -448,6 +794,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '紧急停车（ESD）系统', titleEn: 'Emergency Shutdown System', level: '工程控制 · 安全仪表系统',
     descZh: '紧急停车（ESD）系统由传感器、逻辑控制器和最终执行元件（如紧急切断阀）组成：检测到危险工况或按下 ESD 按钮时，自动切断进料/能量，使工艺进入安全状态。',
     descEn: 'An ESD system uses sensors, logic and final elements such as emergency shutdown valves to isolate feeds and bring the process to a safe state.',
+    labels: [
+      { n: 1, zh: "紧急切断阀（最终元件）", en: "Emergency shutdown valve", note: "关闭后切断进料/能量" },
+      { n: 2, zh: "阀门执行机构", en: "Valve actuator", note: "收到逻辑信号后驱动阀门动作" },
+      { n: 3, zh: "逻辑控制器（logic solver）", en: "Logic solver", note: "接收传感器/ESD信号并作出判断" },
+      { n: 4, zh: "ESD 按钮 / 触发", en: "ESD pushbutton", note: "人工或自动触发紧急停车" },
+      { n: 5, zh: "工艺管线", en: "Process pipe", note: "被切断的物料或能量流" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="紧急停车系统示意图">
   <path d="M24 150 H394" stroke="var(--dg-line)" stroke-width="16"/>
   <path d="M190 150 L230 128 L270 150 L230 172 Z" fill="var(--dg-bg)" stroke="var(--dg-line)" stroke-width="3"/>
@@ -462,6 +815,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="330" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--dg-warn)">ESD</text>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Emergency shutdown (ESD)</text>
   <text x="20" y="208" font-size="10" fill="var(--dg-muted)">sensor / ESD button → logic closes the ESD valve → safe state</text>
+  <g class="dg-callout">
+    <circle cx="295" cy="132" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="295" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="205" cy="102" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="205" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="154" cy="58" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="154" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="376" cy="56" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="376" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="70" cy="174" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="70" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -469,6 +834,13 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '救援三脚架 + 绞盘（非进入式救援）', titleEn: 'Retrieval Tripod & Winch', level: '工程控制 · 救援设备',
     descZh: '在密闭空间开口上方架设三脚架和绞盘，通过生命线/安全绳连接到进入者全身式安全带。发生异常时，外部监护人员在不开门进入的情况下把被困者提升取出（非进入式救援优先）。',
     descEn: 'A tripod and winch over the opening connect by lifeline to the entrant\'s full-body harness, letting the attendant retrieve the entrant without entering (non-entry rescue preferred).',
+    labels: [
+      { n: 1, zh: "三脚架", en: "Tripod", note: "架在密闭空间开口上方" },
+      { n: 2, zh: "绞盘 / 提升装置", en: "Winch", note: "监护人在外侧操作，把进入者提出来" },
+      { n: 3, zh: "生命线 / 安全绳", en: "Lifeline", note: "连接到进入者的全身式安全带" },
+      { n: 4, zh: "进入者（全身式安全带）", en: "Entrant", note: "需要进入密闭空间作业的人员" },
+      { n: 5, zh: "密闭空间开口", en: "Confined-space opening", note: "人员由此进入，救援也由此取出" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="救援三脚架示意图">
   <path d="M40 196 H380" stroke="var(--dg-line)" stroke-width="6"/>
   <path d="M170 196 L210 44 L250 196 M170 196 H250" fill="none" stroke="var(--dg-line)" stroke-width="4"/>
@@ -482,6 +854,18 @@ Object.assign(window.CSP_DIAGRAMS, {
   <circle cx="210" cy="130" r="9" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="2"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Retrieval tripod & winch</text>
   <text x="20" y="212" font-size="10" fill="var(--dg-muted)">attendant outside raises the entrant via lifeline — non-entry rescue</text>
+  <g class="dg-callout">
+    <circle cx="150" cy="56" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="150" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="248" cy="78" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="248" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="232" cy="112" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="232" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="176" cy="122" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="176" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="110" cy="168" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="110" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+  </g>
 </svg>`
   },
 
@@ -489,6 +873,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '盲板（盲法兰）', titleEn: 'Blind Flange', level: '工程控制 · 管线隔离',
     descZh: '夹在两个法兰之间、用螺栓紧固的实心圆板，把管线彻底封堵（正压隔离）；只关阀门不算可靠隔离，因为阀内漏仍可能让危险物料进入检修段。',
     descEn: 'A solid plate bolted between two flanges positively isolates a line. Closing a valve is not positive isolation because leakage can pass the seat.',
+    labels: [
+      { n: 1, zh: "工艺侧管线", en: "Process side", note: "仍有危险物料的管线" },
+      { n: 2, zh: "盲板（实心钢板）", en: "Blind flange", note: "夹在法兰之间，用螺栓紧固，彻底封堵" },
+      { n: 3, zh: "法兰 / 紧固螺栓", en: "Flanges and bolts", note: "把盲板夹紧密封" },
+      { n: 4, zh: "检修侧管线", en: "Maintenance side", note: "加盲板后人员在这里安全作业" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="盲板隔离示意图">
   <rect x="26" y="86" width="150" height="56" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
   <rect x="176" y="66" width="14" height="96" rx="3" fill="var(--dg-line)"/>
@@ -501,6 +891,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <text x="194" y="48" text-anchor="middle" font-size="11" fill="var(--dg-accent)">blind flange</text>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Blind flange (positive isolation)</text>
   <text x="20" y="208" font-size="10" fill="var(--dg-muted)">solid plate bolted between flanges — positive isolation</text>
+  <g class="dg-callout">
+    <circle cx="72" cy="64" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="72" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="174" cy="152" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="174" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="228" cy="74" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="228" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="330" cy="64" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="330" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -508,6 +908,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '安全网系统', titleEn: 'Safety Net System', level: '工程控制 · 坠落防护',
     descZh: '在作业面下方架设的水平安全网，用网具和支撑绳承受坠落冲击，接住坠落人员或物体。属于被动防护，安装高度、跨度与下垂量需符合要求（如 1926.502）。',
     descEn: 'A horizontal net installed below the work surface catches a falling worker. It is passive fall protection; height, span and sag must meet the standard (e.g. 1926.502).',
+    labels: [
+      { n: 1, zh: "上方作业面 / 临边", en: "Work surface / edge", note: "工人在这个高度作业" },
+      { n: 2, zh: "作业人员", en: "Worker", note: "存在坠落风险的人员" },
+      { n: 3, zh: "水平安全网", en: "Horizontal safety net", note: "接住坠落人员，属于被动防护" },
+      { n: 4, zh: "安全网系绳 / 支撑", en: "Net suspension ropes", note: "把安全网固定在结构上" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="安全网示意图">
   <path d="M40 64 H380" stroke="var(--dg-line)" stroke-width="8"/>
   <path d="M120 64 V78 M300 64 V78" stroke="var(--dg-line)" stroke-width="3"/>
@@ -518,6 +924,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M210 60 V82 M210 82 L196 70 M210 82 L224 70 M210 82 L192 102 M210 82 L228 102" stroke="var(--dg-line)" stroke-width="4" stroke-linecap="round"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Safety net system</text>
   <text x="210" y="208" text-anchor="middle" font-size="10" fill="var(--dg-muted)">safety net 安全网</text>
+  <g class="dg-callout">
+    <circle cx="56" cy="38" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="56" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="178" cy="40" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="178" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="292" cy="142" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="292" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="58" cy="110" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="58" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   },
 
@@ -525,6 +941,12 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '沟槽箱（防护箱）', titleEn: 'Trench Box (Shielding)', level: '工程控制 · 防护',
     descZh: '预先制造的钢制箱体（两块侧板和撑杆），放进沟槽后工人在箱内作业，用箱体承受土压力、挡住塌方（shielding）。与 shoring 的区别：沟槽箱是整体屏蔽结构，可随进度移动。',
     descEn: 'A pre-built steel box with side walls and spreaders placed in the trench; workers stay inside while it shields them from cave-in.',
+    labels: [
+      { n: 1, zh: "沟槽箱侧板", en: "Trench-box side wall", note: "预制的钢制侧板，承受土压力" },
+      { n: 2, zh: "横向撑杆（spreaders）", en: "Spreaders", note: "撑住两侧板，保持箱体形状" },
+      { n: 3, zh: "箱内作业人员", en: "Worker inside", note: "在箱体保护下作业" },
+      { n: 4, zh: "防护范围（挡住塌方）", en: "Shield zone", note: "箱体挡住塌方土体，可随进度移动" }
+    ],
     svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="沟槽箱示意图">
   <rect x="20" y="40" width="380" height="160" fill="var(--dg-fill)" opacity=".45"/>
   <rect x="96" y="52" width="14" height="134" fill="var(--dg-accent)" stroke="var(--dg-line)" stroke-width="2"/>
@@ -537,6 +959,16 @@ Object.assign(window.CSP_DIAGRAMS, {
   <path d="M62 58 l18 0 M62 58 l0 18" stroke="var(--dg-muted)" stroke-width="2"/>
   <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Trench box (shielding)</text>
   <text x="20" y="208" font-size="11" fill="var(--dg-muted)">steel box with spreaders shields the worker; movable with the work</text>
+  <g class="dg-callout">
+    <circle cx="78" cy="70" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="78" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="270" cy="72" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="270" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="236" cy="148" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="236" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="160" cy="94" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="160" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+  </g>
 </svg>`
   }
 });
