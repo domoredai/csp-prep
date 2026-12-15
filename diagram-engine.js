@@ -28,6 +28,7 @@
       '    <h2 id="dg-modal-title"><span class="dg-title-zh"></span><span class="dg-title-sep"> · </span><span class="dg-title-en"></span></h2>' +
       '  </div>' +
       '  <div class="dg-figure"></div>' +
+      '  <ul class="dg-legend" hidden></ul>' +
       '  <p class="dg-desc-zh"></p>' +
       '  <p class="dg-desc-en"></p>' +
       '  <p class="dg-note">示意图仅供理解，非工程制图。Schematic for study only — not an engineering drawing.</p>' +
@@ -63,6 +64,35 @@
     modal.querySelector('.dg-title-zh').textContent = d.titleZh || '';
     modal.querySelector('.dg-title-en').textContent = d.titleEn || '';
     modal.querySelector('.dg-figure').innerHTML = d.svg || '';
+    var legend = modal.querySelector('.dg-legend');
+    legend.innerHTML = '';
+    if (d.labels && d.labels.length) {
+      d.labels.forEach(function(l) {
+        var li = document.createElement('li');
+        var badge = document.createElement('span');
+        badge.className = 'dg-legend-n';
+        badge.textContent = l.n;
+        var txt = document.createElement('span');
+        txt.className = 'dg-legend-txt';
+        var zh = document.createElement('strong');
+        zh.textContent = l.zh;
+        var en = document.createElement('span');
+        en.className = 'dg-legend-en';
+        en.textContent = l.en;
+        var note = document.createElement('span');
+        note.className = 'dg-legend-note';
+        note.textContent = l.note || '';
+        txt.appendChild(zh);
+        txt.appendChild(en);
+        txt.appendChild(note);
+        li.appendChild(badge);
+        li.appendChild(txt);
+        legend.appendChild(li);
+      });
+      legend.hidden = false;
+    } else {
+      legend.hidden = true;
+    }
     modal.querySelector('.dg-desc-zh').textContent = d.descZh || '';
     modal.querySelector('.dg-desc-en').textContent = d.descEn || '';
     lastFocus = trigger || document.activeElement;

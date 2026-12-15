@@ -71,20 +71,63 @@ Object.assign(window.CSP_DIAGRAMS, {
     titleZh: '实验室通风橱', titleEn: 'Laboratory Fume Hood', level: '工程控制 · 局部排风',
     descZh: '带玻璃视窗（sash）的封闭工作柜：前面留出开口吸入空气，把柜内产生的蒸气/气体从顶部排走，保护操作人员。柜前不能堆放杂物。',
     descEn: 'An enclosed cabinet with a sliding sash. Room air is drawn through the face opening and exhausted out the top, keeping vapours away from the worker.',
-    svg: `<svg class="dg-svg" viewBox="0 0 420 220" role="img" aria-label="实验室通风橱示意图">
-  <rect x="96" y="46" width="230" height="150" rx="4" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
-  <rect x="112" y="96" width="198" height="90" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
-  <rect x="112" y="96" width="198" height="24" fill="var(--dg-accent)" fill-opacity=".28" stroke="var(--dg-accent)" stroke-width="2"/>
-  <path d="M160 96 V174 M260 96 V174" stroke="var(--dg-accent)" stroke-width="1" stroke-dasharray="5 5"/>
-  <path d="M186 156 h30 v-22 h-12 l10 -10" fill="none" stroke="var(--dg-line)" stroke-width="2"/>
-  <path d="M186 156 h30" stroke="var(--dg-line)" stroke-width="3"/>
-  <rect x="196" y="132" width="10" height="12" fill="var(--dg-warn)" opacity=".6"/>
-  <rect x="200" y="16" width="26" height="34" fill="var(--dg-muted)" stroke="var(--dg-line)" stroke-width="2"/>
-  <path d="M213 8 V2 M204 10 L222 10" stroke="var(--dg-accent)" stroke-width="2"/>
-  <path d="M60 126 H104 M60 150 H104 M60 176 H104" stroke="var(--dg-accent)" stroke-width="2" stroke-dasharray="5 4"/>
-  <path d="M58 126 l8 -4 M58 126 l8 4" fill="none" stroke="var(--dg-accent)" stroke-width="2"/>
-  <text x="20" y="24" font-size="14" font-weight="700" fill="var(--dg-text)">Laboratory fume hood</text>
-  <text x="270" y="44" font-size="10" fill="var(--dg-muted)">exhaust</text>
+    labels: [
+      { n: 1, zh: '通风橱外壳', en: 'Cabinet body', note: '把工作腔与实验室隔开' },
+      { n: 2, zh: '可滑动玻璃视窗（蓝色带）', en: 'Sash', note: '上下拉动调节开口' },
+      { n: 3, zh: '工作腔（蓝色边框内）', en: 'Work chamber', note: '蒸气与反应在其中进行' },
+      { n: 4, zh: '烧瓶 + 加热板', en: 'Flask on hot plate', note: '产生蒸气的实验装置' },
+      { n: 5, zh: '排风管（上方黑色方块）', en: 'Exhaust duct', note: '把废气带向排风机 / 室外' },
+      { n: 6, zh: '排风方向', en: 'Exhaust airflow', note: '废气被抽向上方排出' },
+      { n: 7, zh: '室内空气进入', en: 'Inward room air', note: '从视窗下方的开口被吸入（face velocity）' },
+      { n: 8, zh: '蒸气', en: 'Vapour', note: '被向内气流带向排风口，不向外扩散' }
+    ],
+    svg: `<svg class="dg-svg" viewBox="0 0 460 250" role="img" aria-label="实验室通风橱示意图">
+  <text x="16" y="22" font-size="14" font-weight="700" fill="var(--dg-text)">Laboratory fume hood</text>
+  <!-- 1: cabinet body -->
+  <rect x="120" y="50" width="230" height="164" rx="6" fill="var(--dg-fill)" stroke="var(--dg-line)" stroke-width="3"/>
+  <!-- 2: sash (blue band) -->
+  <rect x="132" y="68" width="206" height="40" fill="var(--dg-accent)" fill-opacity=".28" stroke="var(--dg-accent)" stroke-width="2"/>
+  <path d="M150 88 H188" stroke="var(--dg-accent)" stroke-width="3" stroke-linecap="round"/>
+  <!-- 3: work chamber -->
+  <rect x="132" y="108" width="206" height="94" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+  <!-- 4: flask on hot plate -->
+  <rect x="222" y="152" width="28" height="16" rx="3" fill="var(--dg-accent)" fill-opacity=".2" stroke="var(--dg-line)" stroke-width="2"/>
+  <path d="M228 168 H244 L268 196 H204 Z" fill="var(--dg-accent)" fill-opacity=".22" stroke="var(--dg-line)" stroke-width="2"/>
+  <path d="M220 190 H252" stroke="var(--dg-accent)" stroke-width="2"/>
+  <rect x="198" y="196" width="78" height="8" rx="2" fill="var(--dg-line)"/>
+  <circle cx="211" cy="200" r="2.5" fill="var(--dg-warn)"/>
+  <!-- 8: vapour waves -->
+  <path d="M236 146 q-6 -6 0 -12 q6 -6 0 -12 M248 146 q6 -6 0 -12 q-6 -6 0 -12" fill="none" stroke="var(--dg-warn)" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- 5: exhaust duct -->
+  <rect x="214" y="20" width="34" height="30" fill="var(--dg-muted)" stroke="var(--dg-line)" stroke-width="2"/>
+  <!-- 6: exhaust arrow -->
+  <path d="M231 20 V6 M222 14 L231 4 L240 14" fill="none" stroke="var(--dg-accent)" stroke-width="2.5"/>
+  <!-- 7: room air entering through the face opening -->
+  <g stroke="var(--dg-accent)" stroke-width="2" stroke-dasharray="5 4" fill="none">
+    <path d="M34 124 H112 M34 144 H112 M34 166 H112"/>
+  </g>
+  <g fill="var(--dg-accent)">
+    <path d="M112 118 L122 124 L112 130 Z"/><path d="M112 138 L122 144 L112 150 Z"/><path d="M112 160 L122 166 L112 172 Z"/>
+  </g>
+  <!-- callout badges -->
+  <g class="dg-callout">
+    <circle cx="136" cy="64" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="136" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">1</text>
+    <circle cx="316" cy="88" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="316" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">2</text>
+    <circle cx="316" cy="128" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="316" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">3</text>
+    <circle cx="182" cy="186" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="182" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">4</text>
+    <circle cx="264" cy="34" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="264" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">5</text>
+    <circle cx="254" cy="10" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="254" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">6</text>
+    <circle cx="72" cy="114" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="72" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">7</text>
+    <circle cx="270" cy="140" r="10" fill="var(--dg-bg)" stroke="var(--dg-accent)" stroke-width="2"/>
+    <text x="270" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dg-accent)">8</text>
+  </g>
 </svg>`
   },
 
