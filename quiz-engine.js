@@ -783,6 +783,20 @@
       html += '<div class="quiz-group-body">';
       html += '<p class="quiz-instruction">解答本知识点的例题。Answer the practice questions for this topic.</p>';
       for (const i of indices) html += this.renderQuestionCard(i);
+      // Bottom action row: reachable right after the last question, so the
+      // learner can collapse a finished topic without scrolling back up.
+      const answeredInGroup = indices.filter(i => this.answers[i] !== null && this.answers[i] !== undefined).length;
+      const correctInGroup = indices.filter(i => this.answers[i] === this.questions[i].correct).length;
+      const groupDone = indices.length > 0 && answeredInGroup === indices.length;
+      html += '<div class="quiz-group-footer">';
+      if (groupDone) {
+        html += '<span class="qg-footer-status done">✓ 本题已做完 · 答对 ' + correctInGroup + '/' + indices.length + '</span>';
+        html += '<button type="button" class="btn btn-primary qg-collapse-btn" data-group-action="collapse">收起本组例题 ▴</button>';
+      } else {
+        html += '<span class="qg-footer-status">已答 ' + answeredInGroup + '/' + indices.length + '</span>';
+        html += '<button type="button" class="btn btn-outline qg-collapse-btn" data-group-action="collapse">收起本组例题 ▴</button>';
+      }
+      html += '</div>';
       html += '</div>';
       html += '</div>';
       return html;
@@ -1308,11 +1322,25 @@
 
     group.addEventListener('click', function(e) {
       if (e.target.closest('.vocab-star')) return;
+      var actionBtn = e.target.closest('[data-group-action="collapse"]');
+      if (actionBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        collapseGroup(group);
+        return;
+      }
       if (e.target.closest('.qg-toggle') || e.target.closest('.quiz-group-bar')) {
         group.dataset.open = group.dataset.open === '1' ? '0' : '1';
         applyGroupState(group);
       }
     });
+  }
+
+  function collapseGroup(group) {
+    group.dataset.open = '0';
+    applyGroupState(group);
+    var bar = group.querySelector('.quiz-group-bar');
+    if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function applyGroupState(group) {
@@ -1322,6 +1350,7 @@
     if (!body || !toggle) return;
     var open = group.dataset.open === '1';
     group.classList.toggle('is-collapsed', !open);
+    group.classList.toggle('is-done', !!body.querySelector('.qg-footer-status.done'));
     body.style.display = open ? 'block' : 'none';
     toggle.textContent = open ? '▾ 收起 / Collapse' : '▸ 展开 / Expand';
     var numLabel = getSectionLabel(group);
