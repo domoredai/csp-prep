@@ -1,5 +1,5 @@
 /*=============================================
-   CSP Exam Prep — Quiz Engine v3.3
+   CSP Exam Prep — Quiz Engine v3.3.1
    Powers all interactive quizzes: daily pages,
    weekly reviews, monthly exams, final review.
    Persists progress + wrong answers via localStorage.
@@ -29,7 +29,7 @@
   const STORAGE_KEY_SCHEMA = 'csp_schema_version';
 
   const SCHEMA_VERSION = 3;
-  const APP_VERSION = '3.3.0';
+  const APP_VERSION = '3.3.1';
   const DAY_MS = 24 * 60 * 60 * 1000;
 
   // Spaced repetition: days until the next review for each stage.
@@ -1257,6 +1257,118 @@
     el._timer = setTimeout(function() { el.classList.remove('show'); }, 3200);
   }
 
+  // ============ KNOWLEDGE-CARD HEADING NORMALIZATION ============
+  // Standard format for every h2/h3 inside a knowledge card:
+  //   line 1: number + Chinese title
+  //   line 2: English title (blue italic)
+  // Existing headings use several formats (bi-term spans, "中文 / English",
+  // "English / 中文", en-p/zh-p blocks). Normalize them at runtime so all
+  // 24 weeks and topic pages share one consistent look.
+  function splitHeadingText(s) {
+    s = String(s || '').replace(/\s+/g, ' ').trim().replace(/[☆★]\s*$/, '').trim();
+    var origBody = s;
+    var num = '';
+    var nm = s.match(/^(\d+(?:\.\d+)?)\s+(.*)$/);
+    if (nm) { num = nm[1]; s = nm[2].trim(); }
+    // Turn slashes next to Chinese into spaced separators (protects ISO/TS, 80/20, etc.)
+    s = s.replace(/([\u4e00-\u9fff）？！：；、])\s*\/\s*/g, '$1 / ');
+    s = s.replace(/\s*\/\s*([\u4e00-\u9fff])/g, ' / $1');
+    var segs = s.split(/\s+\/\s+|\s*·\s*/).map(function(p) { return p.trim(); }).filter(Boolean);
+    if (segs.length === 1 && /[\u4e00-\u9fff]/.test(s) && /[A-Za-z]/.test(s)) {
+      var m = s.match(/^([\u4e00-\u9fff][\u4e00-\u9fff\s（）()、，。：；！？]*?)\s*([A-Za-z].*)$/);
+      if (m) segs = [m[1], m[2]];
+      else {
+        var m2 = s.match(/^([^\u4e00-\u9fff]+?)\s*([\u4e00-\u9fff].*)$/);
+        if (m2) segs = [m2[2], m2[1]];
+      }
+    }
+    var zhParts = [], enParts = [];
+    segs.forEach(function(p) {
+      p = p.trim();
+      if (!p) return;
+      if (/[\u4e00-\u9fff]/.test(p)) zhParts.push(p); else enParts.push(p);
+    });
+    var zh = zhParts.join(' / '), en = enParts.join(' / ');
+    if (!zh && en) { zh = en; en = ''; }
+    // A very short "Chinese" fragment after the number is usually a standard
+    // number followed by just the word 标准 (e.g. "19.2 ANSI/ASSP Z490.1 标准").
+    // Keep the whole body on the Chinese line instead of showing "标准" alone.
+    if (num && zh.replace(/\s/g, '').length <= 3 && en) { zh = origBody.replace(/^(\d+(?:\.\d+)?)\s+/, ''); en = ''; }
+    return { num: num, zh: zh || s, en: en };
+  }
+
+  function normalizeHeadings() {
+    document.querySelectorAll('.knowledge-card h2, .knowledge-card h3').forEach(function(heading) {
+      if (heading.classList.contains('kp-normalized')) return;
+      var stars = Array.prototype.slice.call(heading.querySelectorAll('.vocab-star'));
+      var fullText = heading.textContent.replace(/\s+/g, ' ').trim();
+      var num = '';
+      var nm = fullText.match(/^(\d+(?:\.\d+)?)\s+/);
+      if (nm) num = nm[1];
+      var zh = '', en = '';
+      var zhP = heading.querySelector('.zh-p');
+      var enP = heading.querySelector('.en-p');
+      if (zhP && enP) {
+        zh = zhP.textContent.replace(/\s+/g, ' ').trim();
+        en = enP.textContent.replace(/\s+/g, ' ').trim();
+        if (nm) zh = zh.replace(new RegExp('^' + num.replace('.', '\\.') + '\\s*'), '');
+      } else {
+        var parts = splitHeadingText(fullText);
+        num = parts.num;
+        zh = parts.zh;
+        en = parts.en;
+      }
+      zh = zh.replace(/[☆★]\s*$/, '').trim();
+      en = en.replace(/[☆★]\s*$/, '').trim();
+      heading.innerHTML = '';
+      var bi = document.createElement('span');
+      bi.className = 'bi-term kp-title';
+      var zhLine = document.createElement('span');
+      zhLine.className = 'kp-line kp-line-zh';
+      if (num) {
+        var numEl = document.createElement('span');
+        numEl.className = 'kp-num';
+        numEl.textContent = num;
+        zhLine.appendChild(numEl);
+        zhLine.appendChild(document.createTextNode(' '));
+      }
+      var zhEl = document.createElement('span');
+      zhEl.className = 'zh';
+      zhEl.textContent = zh;
+      zhLine.appendChild(zhEl);
+      stars.forEach(function(st) { zhLine.appendChild(st); });
+      bi.appendChild(zhLine);
+      if (en) {
+        var enLine = document.createElement('span');
+        enLine.className = 'kp-line kp-line-en';
+        var enEl = document.createElement('span');
+        enEl.className = 'en';
+        enEl.textContent = en;
+        enLine.appendChild(enEl);
+        bi.appendChild(enLine);
+      }
+      heading.appendChild(bi);
+      heading.classList.add('kp-normalized');
+    });
+  }
+
+  function fitHeadingLines() {
+    document.querySelectorAll('.knowledge-card .kp-line').forEach(function(el) {
+      if (!el.clientWidth) return; // e.g. jsdom: no layout
+      el.style.fontSize = '';
+      el.classList.remove('kp-wrap');
+      var size = parseFloat(getComputedStyle(el).fontSize) || 14;
+      var min = el.classList.contains('kp-line-en') ? 10 : 12;
+      var guard = 0;
+      while (el.scrollWidth > el.clientWidth + 0.5 && size > min && guard < 24) {
+        size -= 0.5;
+        el.style.fontSize = size + 'px';
+        guard++;
+      }
+      if (el.scrollWidth > el.clientWidth + 0.5) el.classList.add('kp-wrap');
+    });
+  }
+
   // ============ COLLAPSE / EXPAND ============
   function initCollapse() {
     document.querySelectorAll('.knowledge-card').forEach(function(card) {
@@ -1809,6 +1921,7 @@
   } catch (e) { /* ignore */ }
 
   document.addEventListener('DOMContentLoaded', function() {
+    normalizeHeadings();
     initCollapse();
     initTableScroll();
     initFloatingButtons();
@@ -1820,6 +1933,14 @@
     setTimeout(refreshProgress, 400);
     setTimeout(refreshProgress, 1200);
     updateThemeButtons();
+    requestAnimationFrame(fitHeadingLines);
+    setTimeout(fitHeadingLines, 450);
+  });
+
+  var _fitHeadingTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(_fitHeadingTimer);
+    _fitHeadingTimer = setTimeout(fitHeadingLines, 140);
   });
 
   document.addEventListener('csp-storage-error', function() {

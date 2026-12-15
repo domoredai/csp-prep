@@ -82,33 +82,55 @@ body {
   box-shadow: var(--shadow);
   border-left: 4px solid var(--accent);
 }
+.knowledge-card h2,
+.knowledge-card h3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "zh zh" "en toggle";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+  line-height: 1.3;
+  letter-spacing: -0.003em;
+  position: relative;
+}
 .knowledge-card h2 {
   font-size: clamp(1rem, 0.84rem + 0.6vw, 1.25rem);
   color: #1e3a5f;
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 2px solid var(--border);
-  position: relative;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-  word-break: keep-all;
-  overflow-wrap: break-word;
 }
 .knowledge-card h3 {
   font-size: clamp(0.94rem, 0.82rem + 0.45vw, 1.05rem);
   color: #333;
-  margin: 18px 0 8px;
+  margin: 20px 0 8px;
+}
+.knowledge-card h2 > .bi-term,
+.knowledge-card h3 > .bi-term {
+  display: contents;
+}
+.knowledge-card .kp-line { display: block; min-width: 0; white-space: nowrap; }
+.knowledge-card .kp-line.kp-wrap { white-space: normal; overflow-wrap: break-word; }
+.knowledge-card .kp-line-zh { grid-area: zh; color: #1e3a5f; font-weight: 700; }
+.knowledge-card h3 .kp-line-zh { color: #333; }
+.knowledge-card .kp-line-zh .zh { color: inherit; font-weight: inherit; }
+.knowledge-card .kp-line-en {
+  grid-area: en;
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.82em;
   line-height: 1.3;
-  letter-spacing: -0.005em;
-  word-break: keep-all;
-  overflow-wrap: break-word;
 }
-.knowledge-card h2 .bi-term, .knowledge-card h3 .bi-term {
-  gap: 4px;
-  padding: 1px 2px;
-}
-.knowledge-card h2 .bi-term .en, .knowledge-card h3 .bi-term .en {
-  font-size: 0.79em;
+.knowledge-card .kp-line-en .en { color: inherit; font-size: inherit; font-weight: inherit; font-style: inherit; }
+.knowledge-card .kp-num { font-variant-numeric: tabular-nums; margin-right: 0.16em; }
+.knowledge-card h2 > .collapse-toggle,
+.knowledge-card h3 > .collapse-toggle {
+  grid-area: toggle;
+  justify-self: end;
+  align-self: center;
+  margin-left: 0;
 }
 .knowledge-card p, .knowledge-card li {
   color: var(--text-secondary);
