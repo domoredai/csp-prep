@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=21">
+<link rel="stylesheet" href="quiz-styles.css?v=22">
+<link rel="stylesheet" href="diagram-styles.css?v=22">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -145,22 +146,22 @@ try {
         <tr>
           <td><strong><span class="bi-term"><span class="zh">无</span><span class="en">No / None</span><span class="vocab-star" data-term="No/None (HAZOP)">☆</span></span></strong></td>
           <td><span class="en-p">Complete negation of the design intent / 设计意图的完全否定</span></td>
-          <td><span class="en-p">No flow (blockage, pump failure) / 无流量（堵塞、泵故障）</span></td>
+          <td><span class="en-p">No flow (<button type="button" class="dg-term" data-diagram="blocked-pipe" title="点击查看示意图 / Click for diagram">blockage</button>, <button type="button" class="dg-term" data-diagram="centrifugal-pump" title="点击查看示意图 / Click for diagram">pump failure</button>) / 无流量（堵塞、泵故障）</span></td>
         </tr>
         <tr>
           <td><strong><span class="bi-term"><span class="zh">更多</span><span class="en">More</span><span class="vocab-star" data-term="More (HAZOP)">☆</span></span></strong></td>
           <td><span class="en-p">Quantitative increase / 定量增加</span></td>
-          <td><span class="en-p">More flow than intended (surge, valve stuck open) / 流量超出预期（冲击、阀门卡在开启位置）</span></td>
+          <td><span class="en-p">More flow than intended (surge, <button type="button" class="dg-term" data-diagram="stuck-open-valve" title="点击查看示意图 / Click for diagram">valve stuck open</button>) / 流量超出预期（冲击、阀门卡在开启位置）</span></td>
         </tr>
         <tr>
           <td><strong><span class="bi-term"><span class="zh">更少</span><span class="en">Less</span><span class="vocab-star" data-term="Less (HAZOP)">☆</span></span></strong></td>
           <td><span class="en-p">Quantitative decrease / 定量减少</span></td>
-          <td><span class="en-p">Less flow than intended (partial blockage, leak) / 流量低于预期（部分堵塞、泄漏）</span></td>
+          <td><span class="en-p">Less flow than intended (partial <button type="button" class="dg-term" data-diagram="blocked-pipe" title="点击查看示意图 / Click for diagram">blockage</button>, <button type="button" class="dg-term" data-diagram="pipe-leak" title="点击查看示意图 / Click for diagram">leak</button>) / 流量低于预期（部分堵塞、泄漏）</span></td>
         </tr>
         <tr>
           <td><strong><span class="bi-term"><span class="zh">以及</span><span class="en">As Well As</span><span class="vocab-star" data-term="As Well As (HAZOP)">☆</span></span></strong></td>
           <td><span class="en-p">Qualitative increase (additional component) / 定性增加（额外组分）</span></td>
-          <td><span class="en-p">Contaminant present in flow (impurity, corrosion product) / 流体中有污染物（杂质、腐蚀产物）</span></td>
+          <td><span class="en-p">Contaminant present in flow (impurity, <button type="button" class="dg-term" data-diagram="corrosion" title="点击查看示意图 / Click for diagram">corrosion product</button>) / 流体中有污染物（杂质、腐蚀产物）</span></td>
         </tr>
         <tr>
           <td><strong><span class="bi-term"><span class="zh">部分</span><span class="en">Part Of</span><span class="vocab-star" data-term="Part Of (HAZOP)">☆</span></span></strong></td>
@@ -170,7 +171,7 @@ try {
         <tr>
           <td><strong><span class="bi-term"><span class="zh">反向</span><span class="en">Reverse</span><span class="vocab-star" data-term="Reverse (HAZOP)">☆</span></span></strong></td>
           <td><span class="en-p">Opposite of design intent / 与设计意图相反</span></td>
-          <td><span class="en-p">Reverse flow (check valve failure, back-siphoning) / 反向流动（止回阀失效、倒吸）</span></td>
+          <td><span class="en-p">Reverse flow (<button type="button" class="dg-term" data-diagram="check-valve" title="点击查看示意图 / Click for diagram">check valve failure</button>, <button type="button" class="dg-term" data-diagram="check-valve" title="点击查看示意图 / Click for diagram">back-siphoning</button>) / 反向流动（止回阀失效、倒吸）</span></td>
         </tr>
         <tr>
           <td><strong><span class="bi-term"><span class="zh">其他</span><span class="en">Other Than</span><span class="vocab-star" data-term="Other Than (HAZOP)">☆</span></span></strong></td>
@@ -706,8 +707,12 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=21"></script>
-<script src="vocab-engine.js?v=21"></script>
+<script src="quiz-engine.js?v=22"></script>
+<script src="vocab-engine.js?v=22"></script>
+<script src="diagrams.js?v=22"></script>
+<script src="diagrams-wave1.js?v=22"></script>
+<script src="diagrams-wave2.js?v=22"></script>
+<script src="diagram-engine.js?v=22"></script>
 <script>
 CSPQuiz.init({
   containerId: 'quiz-root',

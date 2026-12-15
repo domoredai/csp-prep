@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=21">
+<link rel="stylesheet" href="quiz-styles.css?v=22">
+<link rel="stylesheet" href="diagram-styles.css?v=22">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -278,7 +279,7 @@ try {
 
     <h3><span class="en-p">Worked Calculation / 计算示例</span></h3>
     <p class="bi-p">
-      <span class="en-p">A worker routinely climbs an unguarded ladder to a 4-meter platform. Likelihood of a fall per year: rated 4 (Likely). Severity of a fall from 4 m: rated 4 (Major — serious injury). Risk score = 4 × 4 = <strong>16</strong>. Under a typical risk matrix, a score of 15+ is in the red / high-priority zone and requires immediate engineered controls (e.g., guardrail, platform handrails, fall arrest).</span>
+      <span class="en-p">A worker routinely climbs an unguarded ladder to a 4-meter platform. Likelihood of a fall per year: rated 4 (Likely). Severity of a fall from 4 m: rated 4 (Major — serious injury). Risk score = 4 × 4 = <strong>16</strong>. Under a typical risk matrix, a score of 15+ is in the red / high-priority zone and requires immediate engineered controls (e.g., <button type="button" class="dg-term" data-diagram="guardrail" title="点击查看示意图 / Click for diagram">guardrail</button>, <button type="button" class="dg-term" data-diagram="guardrail" title="点击查看示意图 / Click for diagram">platform handrails</button>, <button type="button" class="dg-term" data-diagram="fall-arrest-harness" title="点击查看示意图 / Click for diagram">fall arrest</button>).</span>
       <span class="zh-p">一名工人经常攀爬无防护的梯子上到4米高的平台。每年跌落的可能性评为4（很可能）。从4米跌落的严重性评为4（重大——重伤）。风险得分 = 4 × 4 = <strong>16</strong>。在典型风险矩阵下，15分以上属于红色/高优先级区域，需要立即采取工程控制（如护栏、平台扶手、防坠落系统）。</span>
     </p>
 
@@ -415,7 +416,7 @@ try {
           <td><strong>3</strong></td>
           <td><strong><span class="bi-term"><span class="zh">工程控制</span><span class="en">Engineering Controls</span><span class="vocab-star" data-term="Engineering Controls">☆</span></span></strong></td>
           <td><span class="en-p">Isolate people from the hazard through physical means. Does not rely on worker behavior.</span><span class="zh-p">通过物理方式将人员与危害隔离。不依赖于工人行为。</span></td>
-          <td><span class="en-p">Machine guarding, LEV, isolation rooms, noise enclosures, interlocks</span><span class="zh-p">机器防护装置、局部排风、隔离室、噪声隔音罩、安全联锁</span></td>
+          <td><span class="en-p"><button type="button" class="dg-term" data-diagram="fixed-guard" title="点击查看示意图 / Click for diagram">Machine guarding</button>, <button type="button" class="dg-term" data-diagram="local-exhaust-ventilation" title="点击查看示意图 / Click for diagram">LEV</button>, <button type="button" class="dg-term" data-diagram="pressurization-system" title="点击查看示意图 / Click for diagram">isolation rooms</button>, <button type="button" class="dg-term" data-diagram="sound-enclosure" title="点击查看示意图 / Click for diagram">noise enclosures</button>, <button type="button" class="dg-term" data-diagram="interlocked-guard" title="点击查看示意图 / Click for diagram">interlocks</button></span><span class="zh-p">机器防护装置、局部排风、隔离室、噪声隔音罩、安全联锁</span></td>
         </tr>
         <tr>
           <td><strong>4</strong></td>
@@ -427,7 +428,7 @@ try {
           <td><strong>5 (Least effective / 最不有效)</strong></td>
           <td><strong><span class="bi-term"><span class="zh">个人防护装备</span><span class="en">PPE — Personal Protective Equipment</span><span class="vocab-star" data-term="PPE (Personal Protective Equipment)">☆</span></span></strong></td>
           <td><span class="en-p">Protect the worker directly. Does NOT remove or reduce the hazard. The hazard still exists; only the worker's exposure is reduced.</span><span class="zh-p">直接保护工人。不移除或降低危害。危害仍然存在；只有工人的暴露被降低。</span></td>
-          <td><span class="en-p">Respirators, gloves, hard hats, safety glasses, hearing protection, safety shoes</span><span class="zh-p">呼吸器、手套、安全帽、安全眼镜、听力防护、安全鞋</span></td>
+          <td><span class="en-p"><button type="button" class="dg-term" data-diagram="respirator" title="点击查看示意图 / Click for diagram">Respirators</button>, <button type="button" class="dg-term" data-diagram="safety-gloves" title="点击查看示意图 / Click for diagram">gloves</button>, <button type="button" class="dg-term" data-diagram="hard-hat" title="点击查看示意图 / Click for diagram">hard hats</button>, <button type="button" class="dg-term" data-diagram="safety-glasses" title="点击查看示意图 / Click for diagram">safety glasses</button>, <button type="button" class="dg-term" data-diagram="hearing-protection" title="点击查看示意图 / Click for diagram">hearing protection</button>, <button type="button" class="dg-term" data-diagram="safety-shoes" title="点击查看示意图 / Click for diagram">safety shoes</button></span><span class="zh-p">呼吸器、手套、安全帽、安全眼镜、听力防护、安全鞋</span></td>
         </tr>
       </tbody>
     </table>
@@ -739,8 +740,12 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=21"></script>
-<script src="vocab-engine.js?v=21"></script>
+<script src="quiz-engine.js?v=22"></script>
+<script src="vocab-engine.js?v=22"></script>
+<script src="diagrams.js?v=22"></script>
+<script src="diagrams-wave1.js?v=22"></script>
+<script src="diagrams-wave2.js?v=22"></script>
+<script src="diagram-engine.js?v=22"></script>
 <script>
 CSPQuiz.init({
   containerId: 'quiz-root',

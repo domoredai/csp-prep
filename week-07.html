@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=21">
+<link rel="stylesheet" href="quiz-styles.css?v=22">
+<link rel="stylesheet" href="diagram-styles.css?v=22">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -357,7 +358,7 @@ try {
       </tr>
       <tr>
         <td><strong>数字证据 / Digital Evidence</strong></td>
-        <td><span class="en-p">CCTV footage, access-control logs, SCADA/PCS data, machine data logs, emails, photos</span><span class="zh-p" style="color:#666">闭路电视录像、门禁日志、SCADA/PCS数据、机器数据日志、电子邮件、照片</span></td>
+        <td><span class="en-p"><button type="button" class="dg-term" data-diagram="cctv-camera" title="点击查看示意图 / Click for diagram">CCTV footage</button>, <button type="button" class="dg-term" data-diagram="access-control-reader" title="点击查看示意图 / Click for diagram">access-control logs</button>, SCADA/PCS data, machine data logs, emails, photos</span><span class="zh-p" style="color:#666">闭路电视录像、门禁日志、SCADA/PCS数据、机器数据日志、电子邮件、照片</span></td>
       </tr>
       <tr>
         <td><strong>证人证词 / Testimonial Evidence</strong></td>
@@ -962,8 +963,12 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=21"></script>
-<script src="vocab-engine.js?v=21"></script>
+<script src="quiz-engine.js?v=22"></script>
+<script src="vocab-engine.js?v=22"></script>
+<script src="diagrams.js?v=22"></script>
+<script src="diagrams-wave1.js?v=22"></script>
+<script src="diagrams-wave2.js?v=22"></script>
+<script src="diagram-engine.js?v=22"></script>
 <script>
 CSPQuiz.init({
   quizId: 'week-07-quiz',

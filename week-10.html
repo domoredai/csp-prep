@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=21">
+<link rel="stylesheet" href="quiz-styles.css?v=22">
+<link rel="stylesheet" href="diagram-styles.css?v=22">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -71,7 +72,7 @@ try {
         <tr>
           <td><strong><span class="bi-term"><span class="zh">失效模式</span><span class="en">Failure Mode</span><span class="vocab-star" data-term="Failure Mode">☆</span></span></strong></td>
           <td><span class="en-p">The way in which something fails</span><span class="zh-p" style="color:#666;">某物失效的方式</span></td>
-          <td><span class="en-p">Bearing seizes; valve sticks open; weld cracks</span><span class="zh-p" style="color:#666;">轴承卡死；阀门卡在开启位置；焊缝开裂</span></td>
+          <td><span class="en-p"><button type="button" class="dg-term" data-diagram="seized-bearing" title="点击查看示意图 / Click for diagram">Bearing seizes</button>; <button type="button" class="dg-term" data-diagram="stuck-open-valve" title="点击查看示意图 / Click for diagram">valve sticks open</button>; <button type="button" class="dg-term" data-diagram="cracked-weld" title="点击查看示意图 / Click for diagram">weld cracks</button></span><span class="zh-p" style="color:#666;">轴承卡死；阀门卡在开启位置；焊缝开裂</span></td>
         </tr>
         <tr>
           <td><strong><span class="bi-term"><span class="zh">失效原因</span><span class="en">Failure Cause</span><span class="vocab-star" data-term="Failure Cause">☆</span></span></strong></td>
@@ -515,7 +516,7 @@ try {
     <h3><span class="en-p">Event Tree Construction / 事件树构建</span></h3>
     <ol>
       <li class="bi-li"><span class="en-li">Define the <strong>initiating event</strong> (e.g., pipe rupture, control system failure).</span><span class="zh-li">定义<strong>初始事件</strong>（如管道破裂、控制系统失效）。</span></li>
-      <li class="bi-li"><span class="en-li">List <strong>safeguards/barriers</strong> in chronological order (e.g., alarm, automatic shutdown, operator intervention, containment).</span><span class="zh-li">按时间顺序列出<strong>安全防护/屏障</strong>（如报警、自动停车、操作员干预、围堵）。</span></li>
+      <li class="bi-li"><span class="en-li">List <strong>safeguards/barriers</strong> in chronological order (e.g., <button type="button" class="dg-term" data-diagram="alarm-horn-strobe" title="点击查看示意图 / Click for diagram">alarm</button>, <button type="button" class="dg-term" data-diagram="emergency-shutdown" title="点击查看示意图 / Click for diagram">automatic shutdown</button>, operator intervention, <button type="button" class="dg-term" data-diagram="containment-dike" title="点击查看示意图 / Click for diagram">containment</button>).</span><span class="zh-li">按时间顺序列出<strong>安全防护/屏障</strong>（如报警、自动停车、操作员干预、围堵）。</span></li>
       <li class="bi-li"><span class="en-li">For each safeguard, draw an <strong>upward branch (success)</strong> and <strong>downward branch (failure)</strong>.</span><span class="zh-li">对每个防护，画出<strong>向上分支（成功）</strong>和<strong>向下分支（失败）</strong>。</span></li>
       <li class="bi-li"><span class="en-li">At the end of each path, identify the <strong>outcome</strong> (safe state, minor release, major release, etc.).</span><span class="zh-li">在每条路径的末端，确定<strong>结果</strong>（安全状态、轻微泄漏、重大泄漏等）。</span></li>
       <li class="bi-li"><span class="en-li">Calculate each outcome probability by multiplying probabilities along the path. The sum of all outcome probabilities equals the initiating event probability.</span><span class="zh-li">通过沿路径相乘概率计算每个结果的概率。所有结果概率之和等于初始事件概率。</span></li>
@@ -776,8 +777,12 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=21"></script>
-<script src="vocab-engine.js?v=21"></script>
+<script src="quiz-engine.js?v=22"></script>
+<script src="vocab-engine.js?v=22"></script>
+<script src="diagrams.js?v=22"></script>
+<script src="diagrams-wave1.js?v=22"></script>
+<script src="diagrams-wave2.js?v=22"></script>
+<script src="diagram-engine.js?v=22"></script>
 <script>
 CSPQuiz.init({
   containerId: 'quiz-root',
