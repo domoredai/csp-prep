@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=17">
+<link rel="stylesheet" href="quiz-styles.css?v=18">
+<link rel="stylesheet" href="diagram-styles.css?v=18">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -363,7 +364,7 @@ try {
         <span class="zh-li"><strong>LOTO：</strong>断开并锁定所有能量源（机械、电气、液压、气动、化学、热力）。</span>
       </li>
       <li class="bi-li">
-        <span class="en-li"><strong>Line breaking / blanking:</strong> Physically blank or cap lines that could introduce hazardous materials (e.g., using blind flanges or line blanks), not just close a valve.</span>
+        <span class="en-li"><strong>Line breaking / blanking:</strong> Physically blank or cap lines that could introduce hazardous materials (e.g., using <button type="button" class="dg-term" data-diagram="blind-flange" title="点击查看示意图 / Click for diagram">blind flanges</button> or line blanks), not just close a valve.</span>
         <span class="zh-li"><strong>管道断开/盲板：</strong>物理盲断或封堵可能引入危险物料的管线（如使用盲板法兰或管线盲板），而不只是关闭阀门。</span>
       </li>
       <li class="bi-li">
@@ -387,7 +388,7 @@ try {
         <span class="zh-li">救援团队必须至少<strong>每12个月</strong>进行一次许可空间救援演练。</span>
       </li>
       <li class="bi-li">
-        <span class="en-li">Non-entry rescue (using retrieval systems: harness, tripod, winch) is <strong>preferred</strong> whenever possible — the attendant must never enter the space to attempt rescue unless properly trained, equipped, and relieved by another attendant.</span>
+        <span class="en-li">Non-entry rescue (using retrieval systems: harness, <button type="button" class="dg-term" data-diagram="retrieval-tripod" title="点击查看示意图 / Click for diagram">tripod, winch</button>) is <strong>preferred</strong> whenever possible — the attendant must never enter the space to attempt rescue unless properly trained, equipped, and relieved by another attendant.</span>
         <span class="zh-li">非进入救援（使用救援系统：安全带、三脚架、绞车）在可能时应<strong>优先</strong>使用——除非经过适当培训、配备装备并被另一名监护员接替，监护员绝不得进入空间尝试救援。</span>
       </li>
       <li class="bi-li">
@@ -734,7 +735,7 @@ try {
       <tr>
         <td><strong><span class="bi-term"><span class="zh">防护（沟槽箱）</span><span class="en">Shielding (Trench Box)</span><span class="vocab-star" data-term="Trench Box (Shielding)">☆</span></span></strong></td>
         <td>
-          <span class="en-p">A structure (typically a trench box) capable of withstanding the forces of a cave-in to protect workers inside.</span>
+          <span class="en-p">A structure (typically a <button type="button" class="dg-term" data-diagram="trench-box" title="点击查看示意图 / Click for diagram">trench box</button>) capable of withstanding the forces of a cave-in to protect workers inside.</span>
           <span class="zh-p" style="color:#666;">能够承受塌方力以保护内部工人的结构（通常为沟槽箱）。</span>
         </td>
         <td>
@@ -1005,8 +1006,11 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=17"></script>
-<script src="vocab-engine.js?v=17"></script>
+<script src="quiz-engine.js?v=18"></script>
+<script src="vocab-engine.js?v=18"></script>
+<script src="diagrams.js?v=18"></script>
+<script src="diagrams-wave1.js?v=18"></script>
+<script src="diagram-engine.js?v=18"></script>
 <script>
 CSPQuiz.init({
   quizId: 'week-04-quiz',

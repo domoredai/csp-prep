@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=17">
+<link rel="stylesheet" href="quiz-styles.css?v=18">
+<link rel="stylesheet" href="diagram-styles.css?v=18">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -644,7 +645,7 @@ try {
 
     <h3>屋顶作业常用组合 / Common Roofing Combinations</h3>
     <p class="bi-p">
-      <span class="en-p">For low-slope roofing work, OSHA permits warning lines combined with a safety monitoring system as an alternative to guardrails, PFAS, or nets — but only where no mechanical equipment is in use. If mechanical equipment (e.g., a roof decking machine) is used, the roofers must also use a PFAS or a safety net/guardrail system.</span>
+      <span class="en-p">For low-slope roofing work, OSHA permits warning lines combined with a safety monitoring system as an alternative to <button type="button" class="dg-term" data-diagram="guardrail" title="点击查看示意图 / Click for diagram">guardrails</button>, PFAS, or nets — but only where no mechanical equipment is in use. If mechanical equipment (e.g., a roof decking machine) is used, the roofers must also use a PFAS or a <button type="button" class="dg-term" data-diagram="safety-net" title="点击查看示意图 / Click for diagram">safety net</button>/<button type="button" class="dg-term" data-diagram="guardrail" title="点击查看示意图 / Click for diagram">guardrail</button> system.</span>
       <span class="zh-p" style="color:#666;">对于低坡度屋面作业，OSHA允许使用警示线与安全监视系统组合，替代护栏、PFAS或安全网——但仅限不使用机械设备时。若使用机械设备（如铺板机），屋面工还必须使用PFAS或安全网/护栏系统。</span>
     </p>
 
@@ -990,8 +991,11 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=17"></script>
-<script src="vocab-engine.js?v=17"></script>
+<script src="quiz-engine.js?v=18"></script>
+<script src="vocab-engine.js?v=18"></script>
+<script src="diagrams.js?v=18"></script>
+<script src="diagrams-wave1.js?v=18"></script>
+<script src="diagram-engine.js?v=18"></script>
 <script>
 CSPQuiz.init({
   quizId: 'week-03-quiz',

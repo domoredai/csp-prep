@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=17">
+<link rel="stylesheet" href="quiz-styles.css?v=18">
+<link rel="stylesheet" href="diagram-styles.css?v=18">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -495,7 +496,7 @@ try {
         <span class="zh-li">安全仪表系统（SIS）停车功能。</span>
       </li>
       <li class="bi-li">
-        <span class="en-li"><strong>Physical protection / 物理保护</strong> — relief valves, rupture discs, dikes, blast walls.</span>
+        <span class="en-li"><strong>Physical protection / 物理保护</strong> — <button type="button" class="dg-term" data-diagram="pressure-relief-valve" title="点击查看示意图 / Click for diagram">relief valves</button>, <button type="button" class="dg-term" data-diagram="rupture-disc" title="点击查看示意图 / Click for diagram">rupture discs</button>, dikes, <button type="button" class="dg-term" data-diagram="blast-wall" title="点击查看示意图 / Click for diagram">blast walls</button>.</span>
         <span class="zh-li">泄压阀、爆破片、围堤、防爆墙。</span>
       </li>
       <li class="bi-li">
@@ -536,7 +537,7 @@ try {
     </p>
     <ul>
       <li class="bi-li">
-        <span class="en-li"><strong>Covered equipment:</strong> Pressure vessels, storage tanks, piping, relief and vent systems, emergency shutdown systems, controls (monitoring devices, sensors, alarms), pumps.</span>
+        <span class="en-li"><strong>Covered equipment:</strong> Pressure vessels, storage tanks, piping, relief and vent systems, <button type="button" class="dg-term" data-diagram="emergency-shutdown" title="点击查看示意图 / Click for diagram">emergency shutdown systems</button>, controls (monitoring devices, sensors, alarms), pumps.</span>
         <span class="zh-li"><strong>涵盖设备：</strong>压力容器、储罐、管道、泄压和排放系统、紧急停车系统、控制装置（监控设备、传感器、报警器）、泵。</span>
       </li>
       <li class="bi-li">
@@ -574,11 +575,11 @@ try {
         <span class="zh-li">泄放物必须排放到安全位置（火炬、洗涤器、安全大气）。</span>
       </li>
       <li class="bi-li">
-        <span class="en-li"><strong>Safety relief valve (SRV):</strong> A spring-loaded, automatic pressure-relieving device actuated by the static pressure in the vessel. Recloses when pressure returns below the set point.</span>
+        <span class="en-li"><strong><button type="button" class="dg-term" data-diagram="pressure-relief-valve" title="点击查看示意图 / Click for diagram">Safety relief valve (SRV)</button>:</strong> A spring-loaded, automatic pressure-relieving device actuated by the static pressure in the vessel. Recloses when pressure returns below the set point.</span>
         <span class="zh-li"><strong>安全泄压阀（SRV）：</strong>由容器内静压促动的弹簧式自动泄压装置。压力回落到设定点以下时重新关闭。</span>
       </li>
       <li class="bi-li">
-        <span class="en-li"><strong>Rupture disc:</strong> A non-reclosing device that bursts at a set pressure. Faster response than an SRV but must be replaced after activation. Often installed upstream of an SRV to isolate it from process contaminants.</span>
+        <span class="en-li"><strong><button type="button" class="dg-term" data-diagram="rupture-disc" title="点击查看示意图 / Click for diagram">Rupture disc</button>:</strong> A non-reclosing device that bursts at a set pressure. Faster response than an SRV but must be replaced after activation. Often installed upstream of an SRV to isolate it from process contaminants.</span>
         <span class="zh-li"><strong>爆破片：</strong>在设定压力下爆破的不可复位装置。响应比SRV快，但启动后必须更换。常安装在SRV上游，使其与工艺污染物隔离。</span>
       </li>
     </ul>
@@ -910,8 +911,11 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=17"></script>
-<script src="vocab-engine.js?v=17"></script>
+<script src="quiz-engine.js?v=18"></script>
+<script src="vocab-engine.js?v=18"></script>
+<script src="diagrams.js?v=18"></script>
+<script src="diagrams-wave1.js?v=18"></script>
+<script src="diagram-engine.js?v=18"></script>
 <script>
 CSPQuiz.init({
   quizId: 'week-02-quiz',

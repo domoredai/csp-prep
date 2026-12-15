@@ -427,12 +427,23 @@
         if (el.querySelector('.bi-term')) return; // already has bilingual spans
         const text = el.innerHTML;
         if (!text || text.length < 10) return;
-        // Skip elements that contain buttons/links/inputs
-        if (el.querySelector('button, a, input, select, textarea')) return;
+        // Allow our inline diagram buttons to coexist with vocabulary highlighting:
+        // temporarily swap them for tokens, run the highlight pass, then restore
+        // the button markup. Other interactive elements still cause a skip.
+        const dgButtons = Array.from(el.querySelectorAll('button.dg-term'));
+        const interactives = Array.from(el.querySelectorAll('button, a, input, select, textarea'));
+        if (interactives.length && !interactives.every(x => x.classList.contains('dg-term'))) return;
+        const tokenMap = [];
+        let protectedText = text;
+        dgButtons.forEach((b, idx) => {
+          const token = '@@DGPH' + idx + '@@';
+          tokenMap.push({ token: token, html: b.outerHTML });
+          protectedText = protectedText.replace(b.outerHTML, token);
+        });
 
         // Find glossary terms in this element's text
         let modified = false;
-        let newText = text;
+        let newText = protectedText;
         for (const term of GLOSSARY) {
           // Skip very short or generic terms to avoid false matches
           if (term.en.length < 4) continue;
@@ -446,7 +457,10 @@
             modified = true;
           }
         }
-        if (modified) el.innerHTML = newText;
+        if (modified) {
+          tokenMap.forEach(function(t) { newText = newText.replace(t.token, t.html); });
+          el.innerHTML = newText;
+        }
       });
 
       // Bind clicks on newly highlighted terms

@@ -1,5 +1,5 @@
 /*=============================================
-   CSP Exam Prep — Quiz Engine v3.1.1
+   CSP Exam Prep — Quiz Engine v3.2
    Powers all interactive quizzes: daily pages,
    weekly reviews, monthly exams, final review.
    Persists progress + wrong answers via localStorage.
@@ -29,7 +29,7 @@
   const STORAGE_KEY_SCHEMA = 'csp_schema_version';
 
   const SCHEMA_VERSION = 3;
-  const APP_VERSION = '3.1.1';
+  const APP_VERSION = '3.2.0';
   const DAY_MS = 24 * 60 * 60 * 1000;
 
   // Spaced repetition: days until the next review for each stage.
