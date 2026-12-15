@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="quiz-styles.css?v=15">
+<link rel="stylesheet" href="quiz-styles.css?v=16">
+<link rel="stylesheet" href="diagram-styles.css?v=16">
 <script>
 /* Apply the saved theme before first paint (avoids a light flash in dark mode). */
 try {
@@ -354,8 +355,8 @@ try {
           <span class="zh-p" style="color:#666;">在操作点、动力传输和运动部件处的物理屏障。29 CFR 1910.212（一般工业）要求。</span>
         </td>
         <td>
-          <span class="en-p">Fixed guards, interlocked guards, presence-sensing devices (light curtains), two-hand trip controls, pull-back devices.</span>
-          <span class="zh-p" style="color:#666;">固定防护罩、联锁防护罩、光电保护装置（光幕）、双手控制装置、拉回装置。</span>
+          <span class="en-p"><button type="button" class="dg-term" data-diagram="fixed-guard" title="点击查看示意图 / Click for diagram">Fixed guards</button>, <button type="button" class="dg-term" data-diagram="interlocked-guard" title="点击查看示意图 / Click for diagram">interlocked guards</button>, <button type="button" class="dg-term" data-diagram="light-curtain" title="点击查看示意图 / Click for diagram">presence-sensing devices (light curtains)</button>, <button type="button" class="dg-term" data-diagram="two-hand-trip" title="点击查看示意图 / Click for diagram">two-hand trip controls</button>, <button type="button" class="dg-term" data-diagram="pull-back" title="点击查看示意图 / Click for diagram">pull-back devices</button>.</span>
+          <span class="zh-p" style="color:#666;"><button type="button" class="dg-term" data-diagram="fixed-guard" title="点击查看示意图 / Click for diagram">固定防护罩</button>、<button type="button" class="dg-term" data-diagram="interlocked-guard" title="点击查看示意图 / Click for diagram">联锁防护罩</button>、<button type="button" class="dg-term" data-diagram="light-curtain" title="点击查看示意图 / Click for diagram">光电保护装置（光幕）</button>、<button type="button" class="dg-term" data-diagram="two-hand-trip" title="点击查看示意图 / Click for diagram">双手控制装置</button>、<button type="button" class="dg-term" data-diagram="pull-back" title="点击查看示意图 / Click for diagram">拉回装置</button>。</span>
         </td>
       </tr>
       <tr>
@@ -1062,8 +1063,10 @@ try {
 
 </div>
 
-<script src="quiz-engine.js?v=15"></script>
-<script src="vocab-engine.js?v=15"></script>
+<script src="quiz-engine.js?v=16"></script>
+<script src="vocab-engine.js?v=16"></script>
+<script src="diagrams.js?v=16"></script>
+<script src="diagram-engine.js?v=16"></script>
 <script>
 CSPQuiz.init({
   quizId: 'week-01-quiz',

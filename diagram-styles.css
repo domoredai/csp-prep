@@ -1,0 +1,145 @@
+/*=============================================
+   CSP Exam Prep — Diagram terms & popup styles
+   =============================================*/
+
+:root {
+  --dg-line: #334155;
+  --dg-muted: #64748b;
+  --dg-text: #0f172a;
+  --dg-fill: #e2e8f0;
+  --dg-bg: #f8fafc;
+  --dg-accent: #2563eb;
+  --dg-warn: #dc2626;
+  --dg-ok: #16a34a;
+}
+:root[data-theme="dark"] {
+  --dg-line: #cbd5e1;
+  --dg-muted: #94a3b8;
+  --dg-text: #f1f5f9;
+  --dg-fill: #334155;
+  --dg-bg: #0f172a;
+  --dg-accent: #60a5fa;
+  --dg-warn: #f87171;
+  --dg-ok: #34d399;
+}
+
+/* Clickable example word in a knowledge-card table */
+button.dg-term {
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  padding: 0 1px;
+  margin: 0;
+  cursor: pointer;
+  display: inline;
+  line-height: inherit;
+  text-align: left;
+  border-radius: 3px;
+}
+button.dg-term::after {
+  content: ' ▣';
+  font-size: 0.72em;
+  opacity: 0.65;
+}
+button.dg-term:hover {
+  background: var(--accent-light);
+}
+button.dg-term:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body.dg-open { overflow: hidden; }
+
+.dg-modal[hidden] { display: none; }
+.dg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.dg-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 18, 32, 0.62);
+  backdrop-filter: blur(3px);
+}
+.dg-modal-panel {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  padding: 22px 24px 18px;
+  animation: diagramIn 0.16s ease-out;
+}
+@keyframes diagramIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+.dg-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.dg-close:hover { background: var(--surface-2); color: var(--text); }
+.dg-modal-head { padding-right: 40px; margin-bottom: 10px; }
+.dg-level {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  border-radius: 10px;
+  padding: 2px 9px;
+  margin-bottom: 6px;
+}
+.dg-modal-head h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--heading);
+  margin: 0;
+}
+.dg-title-en { font-weight: 600; opacity: 0.9; }
+.dg-title-sep { opacity: 0.6; font-weight: 400; }
+.dg-figure {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0 12px;
+}
+.dg-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  font-family: var(--font);
+}
+.dg-figure text { font-family: var(--font); }
+.dg-desc-zh { font-size: 0.9rem; line-height: 1.7; color: var(--text); margin-bottom: 6px; }
+.dg-desc-en { font-size: 0.8rem; line-height: 1.55; color: var(--text-secondary); margin-bottom: 8px; }
+.dg-note { font-size: 0.72rem; color: var(--text-secondary); opacity: 0.8; }
+
+@media (max-width: 640px) {
+  .dg-modal { padding: 10px; }
+  .dg-modal-panel { padding: 16px 14px 14px; max-height: 94vh; }
+  .dg-modal-head h2 { font-size: 1.05rem; }
+  .dg-figure { padding: 4px; }
+  .dg-desc-zh { font-size: 0.86rem; }
+}
