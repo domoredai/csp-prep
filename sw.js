@@ -4,7 +4,7 @@
    Network-first: fresh content always wins, cache is offline fallback.
    =============================================*/
 
-const CACHE_NAME = 'csp-exam-prep-v13';
+const CACHE_NAME = 'csp-exam-prep-v14';
 const ASSETS = [
   './',
   'index.html',
