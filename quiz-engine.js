@@ -1,5 +1,5 @@
 /*=============================================
-   CSP Exam Prep — Quiz Engine v3.4
+   CSP Exam Prep — Quiz Engine v3.4.1
    Powers all interactive quizzes: daily pages,
    weekly reviews, monthly exams, final review.
    Persists progress + wrong answers via localStorage.
@@ -29,7 +29,7 @@
   const STORAGE_KEY_SCHEMA = 'csp_schema_version';
 
   const SCHEMA_VERSION = 3;
-  const APP_VERSION = '3.4.0';
+  const APP_VERSION = '3.4.1';
   const DAY_MS = 24 * 60 * 60 * 1000;
 
   // Spaced repetition: days until the next review for each stage.
@@ -1369,6 +1369,29 @@
     });
   }
 
+  // 4+ column knowledge-card tables become stacked cards on small screens
+  // (CSS: table.kp-stack). Give each cell its column heading as data-label.
+  function prepareResponsiveTables() {
+    document.querySelectorAll('.knowledge-card table').forEach(function(table) {
+      if (table.classList.contains('kp-stack')) return;
+      if (table.querySelector('[colspan], [rowspan]')) return;
+      var rows = table.rows;
+      if (!rows || rows.length < 2) return;
+      var maxCols = 0;
+      for (var r = 0; r < rows.length; r++) maxCols = Math.max(maxCols, rows[r].cells.length);
+      if (maxCols < 4) return;
+      var header = rows[0];
+      var labels = [];
+      for (var h = 0; h < header.cells.length; h++) labels.push(header.cells[h].textContent.replace(/\s+/g, ' ').trim());
+      table.classList.add('kp-stack');
+      for (var i = 1; i < rows.length; i++) {
+        for (var c = 0; c < rows[i].cells.length; c++) {
+          if (labels[c]) rows[i].cells[c].setAttribute('data-label', labels[c]);
+        }
+      }
+    });
+  }
+
   // ============ COLLAPSE / EXPAND ============
   function initCollapse() {
     document.querySelectorAll('.knowledge-card').forEach(function(card) {
@@ -1922,6 +1945,7 @@
 
   document.addEventListener('DOMContentLoaded', function() {
     normalizeHeadings();
+    prepareResponsiveTables();
     initCollapse();
     initTableScroll();
     initFloatingButtons();

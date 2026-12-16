@@ -473,11 +473,22 @@ body {
   color: #f59e0b;
 }
 
-/* Bilingual table */
-table.bi-table th:first-child,
-table.bi-table td:first-child { width: 35%; }
-table.bi-table th:nth-child(2),
-table.bi-table td:nth-child(2) { width: 65%; color: var(--accent); }
+/* Bilingual table: the 35%/65% split is only for 2-column tables.
+   Tables with 3+ columns (e.g. Type / Description / Examples) must let the
+   browser auto-size all columns, otherwise the last column is squeezed. */
+table.bi-table:not(:has(tr > :nth-child(3))) th:first-child,
+table.bi-table:not(:has(tr > :nth-child(3))) td:first-child { width: 35%; }
+table.bi-table:not(:has(tr > :nth-child(3))) th:nth-child(2),
+table.bi-table:not(:has(tr > :nth-child(3))) td:nth-child(2) { width: 65%; color: var(--accent); }
+/* 3-column tables: give every column a workable share on phones.
+   Without this, auto table layout can collapse the first column into
+   one-letter-wide vertical text. */
+.knowledge-card table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) th:first-child,
+.knowledge-card table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) td:first-child { width: 31%; }
+.knowledge-card table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) th:nth-child(2),
+.knowledge-card table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) td:nth-child(2) { width: 35%; }
+.knowledge-card table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) th:nth-child(3),
+.knowledge-card table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) td:nth-child(3) { width: 34%; }
 
 /* Glossary card */
 .glossary-card {
@@ -783,6 +794,57 @@ table.study-table td,
   white-space: normal !important;
   word-break: break-word;
   min-width: 120px;
+}
+.knowledge-card table .en-p { display: block; }
+.knowledge-card table .zh-p { display: block; margin-top: 2px; font-size: 0.92em; color: var(--text-secondary); }
+@media (max-width: 900px) {
+  .knowledge-card table th,
+  .knowledge-card table td,
+  table.bi-table th,
+  table.bi-table td,
+  table.wrong-table th,
+  table.wrong-table td,
+  table.study-table th,
+  table.study-table td {
+    min-width: 0 !important;
+    padding: 6px 6px;
+  }
+  /* 4+ column tables: stacked cards instead of squeezed columns */
+  .knowledge-card table.kp-stack {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: visible !important;
+    border: 0;
+  }
+  .knowledge-card table.kp-stack thead,
+  .knowledge-card table.kp-stack tbody { display: block; }
+  .knowledge-card table.kp-stack tr {
+    display: block;
+    margin-bottom: 10px;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .knowledge-card table.kp-stack tr:first-child { display: none; }
+  .knowledge-card table.kp-stack td,
+  .knowledge-card table.kp-stack th {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+    border: 0;
+    padding: 4px 0;
+    background: transparent;
+  }
+  .knowledge-card table.kp-stack td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .knowledge-card table.kp-stack td:not([data-label])::before { content: ''; }
 }
 
 /* --- Containers: keep content within viewport --- */
